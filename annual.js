@@ -1,14 +1,15 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const views = { web: 'Web', h5: 'H5', app: 'App' };
-const pages = { review:'年度回顾', poll:'年度 TOP 10', vip:'我的 VIP' };
-const chapters = ['观影时光','偏爱分类','观影时段','四季片单','年度画像'];
+const pages = { home:'首页', review:'年度回顾', poll:'年度 TOP 10', search:'搜索作品', vip:'我的 VIP', play:'内容详情' };
+const chapters = ['观影时光','偏爱分类','观影时段','我的最爱','年度画像'];
 const genres = [
   ['原创混剪',34,91,0,'你总能在熟悉的镜头里，发现新的故事。'],
-  ['AI 短剧',24,64,1,'平行世界里的另一种可能，你一集也没落下。'],
-  ['旅行记录',18,48,3,'从海岛到山谷，你跟着镜头走了很远。'],
-  ['生活日常',14,38,4,'你喜欢的故事，也藏在普通人的一天里。'],
-  ['音乐现场',10,27,2,'灯光亮起的那一刻，你也在台下。']
+  ['AI 短剧',21,56,1,'平行世界里的另一种可能，你一集也没落下。'],
+  ['旅行记录',17,46,3,'从海岛到山谷，你跟着镜头走了很远。'],
+  ['生活日常',13,35,4,'你喜欢的故事，也藏在普通人的一天里。'],
+  ['音乐现场',9,24,2,'灯光亮起的那一刻，你也在台下。'],
+  ['其他',6,16,16,'绘画、宠物与意外发现，也装进了你的播放记录。']
 ];
 const films = [
   ['城市夜行计划','city',0,12842,'阿澈的镜头','沿着末班车的路线，收集一座城市熄灯前的十种声音。'],
@@ -22,14 +23,20 @@ const films = [
   ['蓝色假日','blue',2,4591,'海盐日记','在岛上过没有行程表的三天，迷路也有好风景。'],
   ['凌晨零点的车站','neon',1,4116,'第七格','每到零点，站台上都会多出一班开往昨天的列车。'],
   ['山湖之间','lake',2,4116,'远山来客','翻过最后一座山口，湖边那间小屋终于亮起了灯。'],
-  ['下一首，夏天','concert',4,3889,'回声计划','校园乐队毕业前的最后一次合奏，所有人都在唱副歌。']
+  ['下一首，夏天','concert',4,3889,'回声计划','校园乐队毕业前的最后一次合奏，所有人都在唱副歌。'],
+  ['一只猫的周末','forest',5,3520,'毛球观察局','记录一只猫在老房子里度过的慢悠悠周末。'],
+  ['画给清晨的一封信','letter',5,3370,'纸上星球','插画师从一封旧信开始，画出十二个清晨。'],
+  ['沿河骑行的人','road',5,3205,'慢速行星','沿着河流向前，寻找城市地图以外的路。'],
+  ['雨后便利店','neon',5,3048,'第七格','雨夜里的便利店，留着一盏温暖的灯。'],
+  ['小岛餐桌','blue',5,2917,'海盐日记','岛上的食材、厨房和每一位来吃饭的朋友。'],
+  ['把旧信折成船','sea',5,2770,'风铃工作室','一群孩子让旧信漂向看不见的远方。'],
+  ['楼下的鸟朋友','lake',5,2634,'小满在路上','每天清晨，窗台旁都会有鸟儿停留。'],
+  ['城市最后一班车','city',5,2490,'阿澈的镜头','末班车停靠前，司机记得每一站的故事。'],
+  ['十公里的海风','sea',2,2310,'海盐日记','沿着海岸走十公里，收集没有滤镜的蓝色。'],
+  ['周末收集计划','forest',3,1980,'小满在路上','把周末交给森林、旧书和一场临时出发。'],
+  ['从第一封信开始','letter',1,1765,'纸上星球','一封迟到的信，串起一段被忘记的夏天。'],
+  ['城市，下一站','city',5,1490,'阿澈的镜头','每一站都有人下车，也有人刚刚出发。']
 ].map(([name,img,type,votes,author,story],id)=>({name,img,type,votes,author,story,id}));
-const seasons = [
-  ['春','03.16',1,'花开那天，你第一次收藏了 AI 短剧。'],
-  ['夏','07.09',3,'这个夏天，你把海浪声分享给了 4 位朋友。'],
-  ['秋','10.18',0,'入秋后，你又重温了这部混剪 6 次。'],
-  ['冬','12.06',5,'入冬的第一个周末，你收藏了一整片星空。']
-];
 const times = [15,9,5,2,1,2,5,9,12,7,7,10,20,16,10,9,11,18,20,25,38,47,68,57];
 const extra = {
   arrow:'M4 12h16m-6-6 6 6-6 6',back:'m15 5-7 7 7 7',close:'m6 6 12 12M18 6 6 18',
@@ -37,6 +44,9 @@ const extra = {
   crown:'m2 6 5 5 5-8 5 8 5-5-3 12H5ZM6 21h12',
   moon:'M20.8 14.2A9 9 0 0 1 9.8 3.3 9 9 0 1 0 20.8 14.2ZM17 2v6m-3-3h6',
   radar:'m12 2 10 7-4 12H6L2 9zM12 2v10m10-3-10 3 6 9m-12 0 6-9L2 9m10-2 5.2 3.7-2 6.1H8.8l-2-6.1z',
+  search:'m20 20-4.2-4.2M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+  book:'M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5V22m0-14h16',
+  community:'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.87M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m8-7.87a4 4 0 0 1 0 7.75',
   copy:'M9 9h12v12H9zM15 5V3H3v12h2',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',
   down:'m6 9 6 6 6-6',screen:'M2 4h20v13H2zM12 17v4M8 21h8',
   clock:'M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
@@ -50,9 +60,9 @@ function icon(name,size=19) {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${name==='star'?'currentColor':'none'}" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="${name==='more'?3.5:name==='star'?0:1.8}">${nodes}</svg>`;
 }
 const storageKey='51-annual-2026-v3';
-const empty=()=>({picks:[],submitted:false,claimed:0,quality:'720P',adFree:false,queue:[],favorite:null,background:false});
+const empty=()=>({picks:[],submitted:false,submittedAt:0,voteHistory:[],claimed:0,extraDays:0,referrals:[],quality:'720P',adFree:false,queue:[],favorite:null,background:false,account:'guest',accountPromptSeen:false,favoriteTab:'post'});
 function readData(){
-  try {const data=JSON.parse(localStorage.getItem(storageKey));if(data&&Array.isArray(data.picks)&&data.picks.length<=3&&data.picks.every(id=>films[id]))return {...empty(),...data}}catch{}
+  try {const data=JSON.parse(localStorage.getItem(storageKey));if(data&&Array.isArray(data.picks)&&data.picks.length<=3&&data.picks.every(id=>films[id])){const next={...empty(),...data};if(!Array.isArray(next.voteHistory))next.voteHistory=[];if(next.submitted&&next.voteHistory.length===0)next.voteHistory=[{year:2026,at:next.submittedAt||0,picks:[...next.picks]}];return next}}catch{}
   return empty();
 }
 let user=readData();
@@ -65,20 +75,29 @@ const widths=[360,375,393,430],heights=[800,812,852,932];
 const previewWidth={h5:375,app:393};
 let manual=Object.hasOwn(views,initialView);
 let mode=manual?initialView:small.matches?'h5':'web';
-let page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'review';
-let chapter=0,genre=0,season=0,filter=-1,activeHour=22,modal='',lastFocus,notice,previewId=0;
+let page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+let chapter=0,genre=0,favoriteTab=user.favoriteTab||'post',pollTab='current',searchQuery='',activeHour=22,modal='',lastFocus,notice,previewId=0,activeWork=0,activeContent=null,originPage='review',generationTimer=0;
 const mobile=()=>mode!=='web'||small.matches;
 const app=()=>mode==='app';
-const active=()=>user.claimed>0&&Date.now()<user.claimed+7*864e5;
+const active=()=>user.claimed>0&&Date.now()<user.claimed+(7+(user.extraDays||0))*864e5;
+const favoritesByType={
+ post:{type:'帖子',id:0,title:'城市夜行计划',img:'city',views:18},
+ community:{type:'社区',id:2,title:'夜行放映厅',img:'neon',views:26},
+ comic:{type:'漫画',id:1,title:'平行来信·特别篇',img:'letter',views:12},
+ novel:null
+};
+const watchHistory={0:18,1:14,2:7,3:12,4:8,5:11,6:5,7:6,8:4,9:3,10:5,11:3,12:7,13:6,14:5,15:4,16:3,17:3,18:2,19:2};
+const lateWatch={filmId:5,time:'02:17'};
 const photo=f=>'assets/'+f.img+'.webp';
 const filmTag=f=>genres[f.type][0];
 const avatar='<img class="avatar" alt="" src="assets/avatar.webp">';
-const logo='<button class="logo" data-page="review" aria-label="51视频年度回顾"><i>51</i>视频</button>';
+const logo='<button class="logo" data-page="home" aria-label="51视频活动首页"><i>51</i>视频</button>';
 const act=(action,text,cls='primary')=>`<button class="btn ${cls}" data-do="${action}">${text}</button>`;
 const round=(action,name,label)=>`<button class="round" data-do="${action}" aria-label="${label}" title="${label}">${icon(name,20)}</button>`;
 const switcher=()=>`<div class="switch" role="group" aria-label="切换演示端">${Object.entries(views).map(([key,val])=>`<button data-view="${key}" aria-pressed="${mode===key}">${val}</button>`).join('')}</div>`;
 function nav(tabs=false){
- return `<nav class="${tabs?'tabs':'sections'}" aria-label="活动页面">${Object.entries(pages).map(([key,text],i)=>`<button data-page="${key}" ${page===key?'aria-current="page"':''}>${tabs?icon(['Sparkles','Trophy','crown'][i],20):''}${tabs?['年度回顾','Top 10 投票','我的 VIP'][i]:text}${key==='vip'&&user.submitted&&!user.claimed?'<i class="dot"></i>':''}</button>`).join('')}</nav>`;
+ const items=tabs?['review','poll','vip']:['home','review','poll','vip'];
+ return `<nav class="${tabs?'tabs':'sections'}" aria-label="活动页面">${items.map(key=>`<button data-page="${key}" ${page===key?'aria-current="page"':''}>${tabs?icon(key==='review'?'Sparkles':key==='poll'?'Trophy':'crown',20):pages[key]}${tabs?({'review':'年度回顾','poll':'Top 10 投票','vip':'我的 VIP'})[key]:''}${key==='vip'&&user.submitted&&!user.claimed?'<i class="dot"></i>':''}</button>`).join('')}</nav>`;
 }
 function resizePreview(){
  const label=$('#previewSize');if(!label)return;
@@ -97,7 +116,7 @@ function header(){
  resizePreview();
  $('#status').innerHTML=emulate&&app()?'<b>9:41</b><span></span><svg aria-hidden="true" viewBox="0 0 85 16" width="73" height="17" fill="currentColor"><path d="M2 10h3v5H2zM7 7h3v8H7zM12 4h3v11h-3zM17 1h3v14h-3zM26 5q10-9 21 0l-2.2 2q-8-7-16.5 0zM30 9q7-6 13 0l-2.3 2Q37 7 32 11zM34 12q3-3 5 0l-2.5 3Z"/><rect x="54" y="2" width="25" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="56" y="4" width="21" height="8" rx="1.5"/><path d="M81 6v4q4-2 0-4"/></svg>':'';
  $('#header').innerHTML=mobile()?
- `<div class="mobileHead">${page==='review'&&!app()?logo:round('back','back','返回')}<b>${page==='review'?'我的年度回顾':pages[page]}</b><div>${round('share','share','分享')}${round('menu','more','活动菜单与切换端')}</div></div>`:
+ `<div class="mobileHead">${page==='home'||page==='review'&&!app()?logo:round('back','back','返回')}<b>${page==='review'?'我的年度回顾':pages[page]}</b><div>${page==='review'||page==='poll'?round('share','share','分享'):''}${round('menu','more','活动菜单与切换端')}</div></div>`:
  `<div class="frame navline">${logo}${nav()}<div class="navright">${switcher()}<button data-do="rules">活动规则</button><button class="profile" data-do="menu" aria-label="账户与演示设置">${avatar}星河${icon('down',15)}</button></div></div>`;
 }
 function rewardAction(compact=false){
@@ -126,22 +145,23 @@ function hero(){
  </div></section>`;
 }
 function radar(){
- const coords=(i,r)=>[170+Math.sin(i*Math.PI*2/5)*r,131-Math.cos(i*Math.PI*2/5)*r];
+ const coords=(i,r)=>{const a=(i*60-90)*Math.PI/180;return [170+Math.cos(a)*r,132+Math.sin(a)*r]};
  const poly=p=>genres.map((g,i)=>coords(i,typeof p==='number'?p:g[1]*2.55).join(',')).join(' ');
- return `<svg class="radar" viewBox="0 0 340 256" role="group" aria-label="五维分类偏好雷达图，最外圈代表观看部数的 40%">
+ return `<svg class="radar" viewBox="0 0 340 256" role="group" aria-label="六维分类偏好雷达图，展示观看最多的五个分类和其他分类">
  <defs><linearGradient id="webfill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#cc9bff" stop-opacity=".65"/><stop offset="1" stop-color="#686aff" stop-opacity=".22"/></linearGradient></defs>
  ${[20.4,40.8,61.2,81.6,102].map(r=>`<polygon points="${poly(r)}" fill="#999cff" fill-opacity=".025" stroke="#8387c1" stroke-opacity=".38"/>`).join('')}
- ${genres.map((_,i)=>`<line x1="170" y1="131" x2="${coords(i,102)[0]}" y2="${coords(i,102)[1]}" stroke="#8584b1" stroke-opacity=".42"/>`).join('')}
+ ${genres.map((_,i)=>`<line x1="170" y1="132" x2="${coords(i,102)[0]}" y2="${coords(i,102)[1]}" stroke="#8584b1" stroke-opacity=".42"/>`).join('')}
  <polygon points="${poly()}" stroke="#b59aff" fill="url(#webfill)" stroke-width="2.3" stroke-linejoin="round"/>
- ${genres.map(([label,p],i)=>{const [x,y]=coords(i,p*2.55),[tx,ty]=[[170,16],[301,97],[249,230],[91,230],[39,97]][i];return `<g class="axis" role="button" tabindex="0" aria-pressed="${i===genre}" aria-label="${label} ${p}%" data-genre="${i}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i===genre?5.6:3.4}" fill="${i===genre?'#f9c6ff':'#b7a0ff'}" stroke="#faf5ff" stroke-width="1.4"/><rect x="${tx-38}" y="${ty-16}" width="76" height="43" fill="transparent"/><text x="${tx}" y="${ty}" text-anchor="middle">${label}</text><text class="pct" x="${tx}" y="${ty+17}" text-anchor="middle">${p}%</text></g>`}).join('')}</svg>`;
+ ${genres.map(([label,p],i)=>{const [x,y]=coords(i,p*2.55),[tx,ty]=[[170,17],[300,79],[300,202],[170,247],[40,202],[40,79]][i];return `<g class="axis" role="button" tabindex="0" aria-pressed="${i===genre}" aria-label="${label} ${p}%" data-genre="${i}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/><circle cx="${x}" cy="${y}" r="${i===genre?5.6:3.4}" fill="${i===genre?'#f9c6ff':'#b7a0ff'}" stroke="#faf5ff" stroke-width="1.4"/><rect x="${tx-38}" y="${ty-16}" width="76" height="43" fill="transparent"/><text x="${tx}" y="${ty}" text-anchor="middle">${label}</text><text class="pct" x="${tx}" y="${ty+17}" text-anchor="middle">${p}%</text></g>`}).join('')}</svg>`;
 }
 function taste(){
- const [name,p,n,id,desc]=genres[genre],f=films[id];
+ const [name,p,n,,desc]=genres[genre];
+ const f=films.filter(item=>item.type===genre&&watchHistory[item.id]>0).sort((a,b)=>b.votes-a.votes)[0]||films[0];
  return `<article class="panel taste story">${eyebrow('radar','我的分类偏好')}
  <h2>${genre===0?'最爱看的，是':'你也喜欢'}<strong>${name}</strong></h2>
  <div class="chartHint">点选下方分类，看看你的代表作</div>
  <div class="tasteIn">${radar()}<div class="pick"><div class="genreCount"><b>${n}</b> 部 <span>占比 ${p}%</span></div>
- <p>${desc}</p><button class="miniFilm" data-film="${id}"><img src="${photo(f)}" alt=""><span>${f.name}</span>${icon('CirclePlay',22)}</button>
+ <p>${desc}</p><button class="miniFilm" data-open-film="${f.id}" aria-label="查看作品 ${f.name}"><img src="${photo(f)}" alt=""><span>${f.name}</span>${icon('CirclePlay',22)}</button>
  </div></div></article>`;
 }
 function hours(){
@@ -151,18 +171,25 @@ function hours(){
  <div class="hourGraph"><div class="hourBars">${times.map((v,i)=>`<button data-hour="${i}" aria-label="${i} 点，${v} 天" aria-pressed="${activeHour===i}"><span style="height:${v/68*100}%"></span></button>`).join('')}
  <output style="--x:${Math.max(12,Math.min(88,(activeHour+.5)/24*100))}%;--h:${times[activeHour]/68*100}%">${String(activeHour).padStart(2,0)}:00 · ${times[activeHour]} 天</output></div>
  <div class="ticks">${['00','04','08','12','16','20','24'].map(t=>'<span>'+t+'</span>').join('')}</div></div>
- <div class="moment">${icon('moon',16)}<span>最晚的一次，<b>02:17</b> 你还在看《今晚去看星星》</span></div>
+ <div class="lateMoment"><div class="moment">${icon('moon',16)}<span>最晚的一次，<b>${lateWatch.time}</b> 你还在看</span></div><button class="lateItem" data-open-film="${lateWatch.filmId}"><img src="${photo(films[lateWatch.filmId])}" alt=""><span>${films[lateWatch.filmId].name}</span>${icon('CirclePlay',21)}</button></div>
  </article>`;
 }
 function year(){
- const [s,date,id,story]=seasons[season],f=films[id];
- return `<article class="panel seasons story">${eyebrow('film','我的四季片单')}<h2>把这一年，剪成<strong>四个镜头</strong></h2>
- <div class="filmroll">${seasons.map(([a,b,j],i)=>`<button class="season" data-season="${i}" aria-pressed="${season===i}"><img src="${photo(films[j])}" alt=""><span>${a}<small>${b}</small></span><b>${films[j].name}</b></button>`).join('')}</div>
- <div class="memory"><span>${story}</span><div><button data-film="${id}">查看作品 ${icon('ChevronRight',15)}</button><button class="favorite" data-favorite="${id}" aria-pressed="${user.favorite===id}">${icon(user.favorite===id?'Check':'star',16)} ${user.favorite===id?'我的年度最爱':'设为年度最爱'}</button></div></div></article>`;
+ const item=favoritesByType[favoriteTab];
+ const tabs=[['post','帖子','film'],['community','社区','community'],['comic','漫画','book'],['novel','小说','book']];
+ return `<article class="panel favorites story">${eyebrow('star','我的最爱')}<h2>这一年，最常停留在<strong>喜欢的内容</strong></h2>
+ <div class="favoriteTabs" role="tablist" aria-label="最爱内容类型">${tabs.map(([key,label,ic])=>`<button role="tab" data-favtab="${key}" aria-selected="${favoriteTab===key}">${icon(ic,16)}${label}</button>`).join('')}</div>
+ ${item?`<button class="favoriteCard" data-open-favorite="${favoriteTab}"><img src="assets/${item.img}.webp" alt=""><span class="favoriteMeta"><small>${item.type} · ${item.views} 次观看</small><b>${item.title}</b><em>打开内容 ${icon('arrow',15)}</em></span></button><div class="favoriteActions"><button class="favorite" data-favorite="${item.id}" aria-pressed="${user.favorite===item.id}">${icon(user.favorite===item.id?'Check':'star',16)} ${user.favorite===item.id?'已设为年度最爱':'设为年度最爱'}</button></div>`:`<div class="favoriteEmpty">${icon('book',24)}<b>今年还没有小说观看记录</b><span>开始阅读后，这里会展示你最常看的作品。</span></div>`}</article>`;
+}
+function personaForYear(){
+ const nightShare=.37,nightDays=48;
+ if(nightShare>=.35&&nightDays>=20)return {title:'夜间探索者',description:'你有超过三分之一的观看发生在 22:00 至次日 05:59 之间，常在夜深时发现新故事。',share:Math.round(nightShare*100),days:nightDays};
+ return {title:'日常观影家',description:'你把喜欢的内容放进日常节奏里，认真记录每一次停留。',share:Math.round(nightShare*100),days:nightDays};
 }
 function portrait(){
- return `<article class="panel portrait story"><div>${eyebrow('Sparkles','我的年度观影人格')}<h2>夜间探索者</h2><p>喜欢在夜深时发现新故事，也会为一个喜欢的镜头反复按下播放键。</p>
- <div class="facts">${[['18','次重温《城市夜行计划》'],['47','天连续观看'],['17','次点赞评论'],['12','次分享']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')}</div></div>
+ const persona=personaForYear();
+ return `<article class="panel portrait story"><div>${eyebrow('Sparkles','我的年度观影人格')}<h2>${persona.title}</h2><p>${persona.description}</p>
+ <div class="facts">${[[persona.share+'%','观看发生在 22:00—05:59'],[String(persona.days),'个夜间观影日'],['18','次重温《城市夜行计划》'],['47','天连续观看']].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join('')}</div></div>
  <div class="actions">${act('share',icon('share',17)+' 生成年度海报','outline')}${!mobile()||app()?rewardAction():''}</div></article>`;
 }
 function review(){
@@ -174,6 +201,26 @@ function review(){
  <footer>数据统计周期　2026.01.01 — 2026.12.20 <button data-do="rules">活动规则</button><button data-do="reset">重置演示</button></footer>`;
 }
 
+function home(){
+ const f=films[0];
+ return `<div class="frame homePage"><section class="homeIntro"><div>${eyebrow('star','51 视频 · 年度特别企划')}<h1>你的 2026，<strong>值得回看</strong></h1><p>从这一年看过的内容里，找回那些让你停留的瞬间。</p><div class="actions">${act('generate','生成我的年度回顾 '+icon('arrow',16))}${act('poll','参加年度 TOP 10','outline')}</div></div>
+ <article class="homePost"><button class="homePostCover" data-do="generate" aria-label="打开第一条年度回顾示例"><img src="${photo(f)}" alt="城市夜行计划封面"><span>年度回顾示例 · 2026</span><b>${f.name}</b></button><div class="homePostText"><small>第一条年度回顾</small><h2>从这一部开始，看看你的年度故事</h2><p>点击打开后，系统会整理观看记录并生成专属回顾。</p><button data-do="generate">查看年度回顾 ${icon('arrow',16)}</button></div></article>
+ <div class="homeLinks"><button data-page="review">${icon('Sparkles',20)}我的年度回顾</button><button data-page="poll">${icon('Trophy',20)}年度 TOP 10</button><button data-page="vip">${icon('crown',20)}我的 VIP</button></div></section></div>`;
+}
+function play(){
+ const f=films[activeWork]||films[0];
+ const title=activeContent?.title||f.name,type=activeContent?.type||filmTag(f),cover=activeContent?`assets/${activeContent.img}.webp`:photo(f);
+ return `<div class="frame sub playPage"><article class="playCard"><img class="playCover" src="${cover}" alt="${title}封面"><div class="playInfo"><div class="eyebrow">${type} · ${f.author}</div><h1>${title}</h1><p>${f.story}</p><div class="playMeta">年度热度 ${f.votes.toLocaleString()} · 你的观看记录 ${watchHistory[f.id]||0} 次</div><div class="actions">${act('backToOrigin','返回上一页','outline')}${act('poll','参加年度投票 '+icon('arrow',16))}</div></div></article><p class="hint">作品详情为演示页面，视频播放内容未接入。</p></div>`;
+}
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function search(){
+ const q=searchQuery.trim().toLocaleLowerCase('zh-CN');
+ const results=q?films.filter(f=>f.name.toLocaleLowerCase('zh-CN').includes(q)):[];
+ return `<div class="frame sub searchPage"><div class="searchHead"><div class="eyebrow">${icon('search',18)}搜索年度候选作品</div><h1>喜欢的作品，<strong>也可以在这里找到</strong></h1><p>按作品名称搜索，当前榜单外的候选作品也可加入选票。</p></div>
+ <label class="searchBox">${icon('search',20)}<input id="titleSearch" type="text" value="${escapeHtml(searchQuery)}" placeholder="输入作品名称" autocomplete="off"><button data-do="clearSearch" aria-label="清除搜索">${icon('close',17)}</button></label>
+ <div class="searchResults">${q?`<div class="resultHead">${results.length?`找到 ${results.length} 部作品`:'没有找到匹配作品'}</div>${results.map(f=>{const rank=ordered().findIndex(x=>x.id===f.id)+1;return `<article class="row"><div class="rank">${String(rank).padStart(2,'0')}</div><button class="cover" data-film="${f.id}" aria-label="查看${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button><button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)} · ${f.author}</small></button><div class="count">${total(f).toLocaleString()} 票</div>${selectBtn(f)}</article>`}).join('')||'<div class="searchEmpty">试试缩短关键词，或检查作品名称。</div>'}`:'<div class="searchEmpty">输入名称，搜索当前榜单和榜外提名作品。</div>'}</div>
+ <button class="backLink" data-do="backToPoll">${icon('back',16)}返回当前榜单</button></div>`;
+}
 function total(f){return f.votes+Number(user.submitted&&user.picks.includes(f.id))}
 function ordered(){return [...films].sort((a,b)=>total(b)-total(a)||a.id-b.id)}
 function selectBtn(f){
@@ -183,28 +230,29 @@ function selectBtn(f){
 function ballot(tiny){
  const n=user.picks.length;
  const submit=user.submitted?rewardAction():`<button class="btn primary" data-do="submit" ${n!==3?'disabled':''}>提交投票${tiny?'':'，领 7 天 VIP'}</button>`;
- return `<div class="ballot ${tiny?'bar':'panel'}"><div><b>${user.submitted?'投票已完成':'已选 '+n+' / 3'}</b>
- ${tiny?'<button data-do="selection">'+(user.submitted?'查看选票':'查看已选')+icon('ChevronRight',13)+'</button>':`<div class="progress"><span style="width:${100*n/3}%"></span></div><div class="picks">${[0,1,2].map(i=>{const f=films[user.picks[i]];return f?`<div><img src="${photo(f)}" alt=""><span>${f.name}</span>${user.submitted?icon('Check',16):`<button aria-label="移除${f.name}" data-pick="${f.id}">${icon('close',17)}</button>`}</div>`:'<div class="blank">'+icon('Plus',16)+' 选择一部作品</div>'}).join('')}</div>`}</div>
- ${submit}${tiny?'':`<p>${user.submitted?'每人限投一次，谢谢你的支持。':'提交前可修改，每个账号限投一次。'}</p>${act('share',icon('share',16)+' 分享活动','flat')}`}</div>`;
+ return `<div class="ballot bar"><div><b>${user.submitted?'投票已完成':'已选 '+n+' / 3'}</b><button data-do="selection">${user.submitted?'查看选票':'查看已选'} ${icon('ChevronRight',13)}</button></div>${submit}</div>`;
 }
-function favoriteRow(){
- const f=films[user.favorite];
- if(!f||user.submitted||filter!==-1)return '';
- return `<div class="favoriteRow">${icon('star',17)}<span>年度最爱 · ${f.name}</span>${selectBtn(f)}</div>`;
+function ballotSummary(){
+ const n=user.picks.length;
+ return `<div class="voteSummary"><div class="voteSummaryInfo"><b>${user.submitted?'投票已完成':'已选 '+n+' / 3 部'}</b><small>${user.submitted?'感谢参与年度评选':'每个账号限投一次，提交后可领 7 天 VIP'}</small></div><div class="voteChips">${user.picks.map(id=>`<span><img src="${photo(films[id])}" alt=""><b>${films[id].name}</b>${user.submitted?'':`<button data-pick="${id}" aria-label="移除${films[id].name}">${icon('close',14)}</button>`}</span>`).join('')}${!n?'<span class="votePlaceholder">选择 3 部作品后提交</span>':''}</div>${user.submitted?rewardAction(true):`<button class="btn primary" data-do="submit" ${n!==3?'disabled':''}>提交投票，领 7 天 VIP</button>`}</div>`;
+}
+function currentBoard(){
+ const list=ordered().slice(0,20);
+ return `<div class="boardIntro"><b>当前榜单</b><span>显示票数排名前 20 名 · 选择 3 部投票</span></div>${ballotSummary()}<div class="filmList">${list.map((f,i)=>`<article class="row"><div class="rank r${i+1}">${String(i+1).padStart(2,'0')}</div><button class="cover" data-film="${f.id}" aria-label="查看${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button><button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)}<span> · ${f.author}</span></small><small class="mcount">${total(f).toLocaleString()} 票</small></button><div class="count">${total(f).toLocaleString()} 票</div>${selectBtn(f)}</article>`).join('')}</div><p class="hint">票数为演示数据。活动结束时，排名前 10 名的作品进入年度榜单。</p>`;
+}
+function myHistory(){
+ const records=[...user.voteHistory].reverse();
+ if(!records.length)return `<div class="historyEmpty">${icon('clock',28)}<h2>还没有投票记录</h2><p>选出 3 部喜欢的作品并提交，之后可以在这里查看。</p><button class="btn primary" data-do="currentTab">去当前榜单选作品 ${icon('arrow',16)}</button></div>`;
+ return `<div class="historyList">${records.map((record,i)=>`<article class="historyCard"><div class="historyMeta"><b>${record.year} 年度 TOP 10</b><span>${record.at?new Date(record.at).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'演示投票记录'}</span></div><div class="historyWorks">${record.picks.map(id=>{const f=films[id];return `<button data-film="${id}"><img src="${photo(f)}" alt=""><span>${f.name}</span></button>`}).join('')}</div><strong class="historyStatus">${i===0?'已提交':'已完成'}</strong></article>`).join('')}</div>`;
 }
 function poll(){
- const list=ordered();
  return `<div class="frame sub"><section class="subhead"><div>${eyebrow('Trophy','2026 年度评选')}<h1>选出你的 <em>TOP 10</em></h1>
- <p>${user.submitted?'你的 3 票已计入榜单，感谢参与。':'12 部作品任选 3 部，投票领 7 天 VIP'}<button data-do="rules">活动规则</button></p></div></section>
- <div class="pollLayout"><section><div class="filters">${['全部','我的片单',...genres.map(a=>a[0])].map((v,i)=>{const key=i===0?-1:i===1?-2:i-2;return `<button data-filter="${key}" aria-pressed="${filter===key}">${v}</button>`}).join('')}</div>
- ${favoriteRow()}<div class="filmList">${list.map((f,i)=>filter===-1||filter===f.type||(filter===-2&&seasons.some(s=>s[2]===f.id))?`<article class="row">
- <div class="rank r${i+1}">${String(i+1).padStart(2,'0')}</div><button class="cover" data-film="${f.id}" aria-label="查看${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button>
- <button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)}<span> · ${f.author}</span></small><small class="mcount">${total(f).toLocaleString()} 票${i>=10?' · 差 '+(total(list[9])-total(f)+1)+' 票':''}</small></button>
- <div class="count">${total(f).toLocaleString()} 票${i>=10?'<small>差 '+(total(list[9])-total(f)+1)+' 票进榜</small>':''}</div>${selectBtn(f)}</article>`:'').join('')}</div>
- <p class="hint">仅前 10 名入榜，同票按入围顺序排列。票数为演示数据。</p></section>${mobile()?'':ballot(false)}</div></div>`;
+ <p>${user.submitted?'你的 3 票已计入榜单，感谢参与。':'从当前前 20 名中选择 3 部，投票领取 7 天 VIP。'} <button data-do="rules">活动规则</button></p></div></section>
+ <div class="pollTabs" role="tablist" aria-label="榜单内容"><button role="tab" data-poll-tab="current" aria-selected="${pollTab==='current'}">当前榜单</button><button role="tab" data-poll-tab="history" aria-selected="${pollTab==='history'}">我的历史</button><button class="searchShortcut" data-do="search">${icon('search',17)}喜欢的作品不在榜上？搜索看看</button></div>
+ ${pollTab==='current'?`<section class="currentBoard">${currentBoard()}</section>`:`<section class="myHistory">${myHistory()}</section>`}</div>`;
 }
 const benefits=[['screen','高清画质','切换到 1080P'],['BadgeCheck','免广告观看','跳过片头广告'],['Download','离线缓存','通勤也能看'],['Headphones','后台播放','锁屏继续听']];
-function expiry(){return new Date(user.claimed+7*864e5).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}
+function expiry(){return new Date(user.claimed+(7+(user.extraDays||0))*864e5).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}
 function vip(){
  const unlocked=active();
  return `<div class="frame sub vip"><section class="pass"><div class="passInfo">${eyebrow('crown','51 视频 · 年度限定')}
@@ -220,18 +268,26 @@ function vip(){
 function draw(keep=false){
  const top=keep?$('#content').scrollTop:0;
  header();
- $('#content').innerHTML=({review,poll,vip})[page]();
- $('#dock').innerHTML=!mobile()?'':(page==='poll'?ballot(true):'')+(app()?nav(true):page==='review'?`<div class="bar h5Bar">${act('vip',icon('crown',18)+' 我的 VIP','flat')}${rewardAction()}</div>`:page==='vip'&&active()?`<div class="bar">${act('openApp','在 App 体验更多权益 '+icon('arrow'))}</div>`:'');
+ $('#content').innerHTML=({home,review,poll,search,vip,play})[page]();
+ const canVote=(page==='poll'&&pollTab==='current')||page==='search';
+ $('#dock').innerHTML=!mobile()?'':(canVote?ballot(true):'')+(app()?nav(true):page==='review'?`<div class="bar h5Bar">${act('vip',icon('crown',18)+' 我的 VIP','flat')}${rewardAction()}</div>`:page==='vip'&&active()?`<div class="bar">${act('openApp','在 App 体验更多权益 '+icon('arrow'))}</div>`:'');
  $('#content').scrollTop=top;
  document.title=pages[page]+' · 51视频 2026';
 }
 function go(target){
- close();filter=-1;
+ close();
  if(page===target&&target==='review')chapter=0;
  page=target;
  if(location.hash!=='#'+target)location.hash=target;
  draw();
+ if(target==='poll')promptForAccount();
 }
+function startGeneration(){
+ close();clearTimeout(generationTimer);
+ const loading=$('#generation');loading.hidden=false;loading.setAttribute('aria-busy','true');
+ generationTimer=setTimeout(()=>{loading.hidden=true;loading.removeAttribute('aria-busy');go('review')},1050);
+}
+function openFilmPage(id){originPage=page;activeWork=Number(id);activeContent=null;go('play')}
 function setMode(next){
  close();
  if(next==='app'&&!app()&&page==='review'){
@@ -249,6 +305,7 @@ function toast(message){
  const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(notice);notice=setTimeout(()=>t.classList.remove('show'),2100);
 }
 function close(){
+ if(modal==='account'&&!user.accountPromptSeen){user.account='demo';user.accountPromptSeen=true;save()}
  modal='';$('#shade').hidden=true;$('#dialog').innerHTML='';
  for(const s of ['#header','#content','#dock','#preview'])$(s).inert=false;
  if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null;
@@ -263,7 +320,11 @@ function popup(kind,title,body,style=''){
  el.scrollTop=0;el.focus({preventScroll:true});
 }
 function rules(){
- popup('rules','活动规则',`<div class="rules"><h3>① 回顾你的 2026</h3><p>观看记录统计自 2026 年 1 月 1 日至 12 月 20 日。分类占比按看过的不同作品数计算，同一天可以出现在多个时段。</p><h3>② 投票选出年度 Top 10</h3><p>12 月 21 日至 31 日，从 12 部候选中选 3 部，每部得 1 票。提交后不可更改。按票数取前十，同票按入围顺序排列。</p><h3>③ 领取 7 天 VIP</h3><p>每个账号限领一次。从领取时起 168 小时内有效，无需分享或下载，到期不扣费。离线缓存和后台播放限 App 使用。</p><p>本页为交互演示，使用本地模拟数据。演示不受活动日期限制。</p></div>${act('close','知道了')}`);
+ popup('rules','活动规则',`<div class="rules"><h3>① 回顾你的 2026</h3><p>观看记录统计自 2026 年 1 月 1 日至 12 月 20 日。分类占比按观看内容计算，展示观看最多的五个分类和「其他」。</p><h3>② 投票选出年度 TOP 10</h3><p>12 月 21 日至 31 日，从当前榜单前 20 名中选 3 部，每部得 1 票。提交后不可更改。按票数取前十，同票按入围顺序排列。</p><h3>③ 领取 7 天 VIP</h3><p>每个账号限领一次。投票提交后可领取 7 天会员，从领取时起 168 小时内有效。分享邀请每有一位真实新用户打开并通过资格校验，可再获 1 天 VIP。离线缓存和后台播放限 App 使用。</p><p>本页为交互演示，投票、登录、邀请校验和会员状态均使用本地模拟数据。</p></div>${act('close','知道了')}`);
+}
+function promptForAccount(){
+ if(user.account!=='guest'||user.accountPromptSeen||modal)return;
+ popup('account','先登录或注册，保存你的选票',`<div class="accountPrompt"><p>登录后，选票和会员奖励会绑定到你的账号。避免换设备或清除浏览器数据后丢失参与记录，也能继续查看 VIP 专属内容。</p><p class="hint">本演示将以默认体验账号继续，不会连接真实账号服务。</p>${act('accountContinue','确认')}</div>`);
 }
 function menu(){
  popup('menu','年度活动',`<div class="menu">${nav()}<div class="settings">切换演示端 ${switcher()}</div>${act('rules','活动规则','flat')}${act('reset','重置演示','flat')}</div>`);
@@ -291,7 +352,7 @@ function selection(){
 }
 function submit(){
  if(user.submitted||user.picks.length!==3)return;
- user.submitted=true;save();close();draw(true);
+ user.submitted=true;user.submittedAt=Date.now();user.voteHistory.push({year:2026,at:user.submittedAt,picks:[...user.picks]});save();close();draw(true);
  popup('reward','投票成功',`<div class="reward">${icon('crown',54)}<h2>7 天 VIP</h2><p>3 票都已计入榜单。现在领取，立即生效。</p>${act('claim','立即领取 7 天 VIP','gold')}${act('close','稍后在「我的 VIP」领取','flat')}</div>`,'prize');
 }
 function claim(){
@@ -318,8 +379,10 @@ async function share(){
  const favorite=films[user.favorite];
  const campaign=page!=='review';
  const message=campaign?'我正在参加 51 视频年度 Top 10 评选，选 3 部作品，领 7 天 VIP！':'我的 2026 观影人格是「夜间探索者」，最爱原创混剪。'+(favorite?'我的年度最爱是《'+favorite.name+'》。':'')+'你的年度关键词是什么？';
- popup('share',campaign?'分享年度评选':'我的年度海报',`<img alt="年度海报预览" id="poster"><div class="actions">${act('copy',icon('copy',16)+' 复制文案','outline')}${act('save',icon('Download',16)+' 保存海报')}</div><p class="hint">长按图片也可保存 · 分享不影响领奖</p>`);
+ const inviteURL=new URL(location.href);inviteURL.searchParams.set('invite','annual-demo-2026');
+ popup('share',campaign?'分享年度评选':'我的年度海报',`<img alt="年度海报预览" id="poster"><div class="actions">${act('copyInvite',icon('copy',16)+' 复制邀请链接','outline')}${act('save',icon('Download',16)+' 保存海报')}</div><div class="inviteReward"><b>邀请奖励</b><p>每有一位真实新用户打开邀请链接并通过资格校验，你可获得 1 天 VIP。</p><small>演示环境只模拟奖励和去重，线上需服务端校验用户身份。</small><button data-do="mockReferral">模拟新用户打开 · 已模拟 ${user.referrals.length} 次</button></div><p class="hint">海报可保存或分享，领奖不要求转发。</p>`);
  const image=$('#poster');image.dataset.message=message;
+ image.dataset.invite=inviteURL.toString();
  $('#dialog [data-do="save"]').disabled=true;
  const c=document.createElement('canvas');c.width=750;c.height=1080;
  const ctx=c.getContext('2d'),bg=new Image();bg.src=posterPhoto;
@@ -333,7 +396,7 @@ async function share(){
  line(campaign?'由你选出':'我的年度观影人格',235,35,'#f3e6ff',400);
  line(campaign?'年度 TOP 10':'夜间探索者',360,98);
  line(campaign?'选 3 部好作品，领 7 天 VIP':'最爱原创混剪，常在 22 点相见',448,34);
- line(campaign?'12 部入围作品，等你投票':'86 小时 42 分钟  ·  268 部作品',868,39);
+ line(campaign?'20 部入围作品，等你投票':'86 小时 42 分钟  ·  268 部作品',868,39);
  line(campaign?'12.21 — 12.31':favorite?'年度最爱 · 《'+favorite.name+'》':'来 51 视频，翻开你的观影回忆',954,29,'#dacdff',400);
  line('2026    ✦    年度评选',1030,22,'#c5cee4',400);
  image.src=c.toDataURL('image/png');$('#dialog [data-do="save"]').disabled=false;
@@ -343,6 +406,15 @@ async function copy(){
  try{await navigator.clipboard.writeText(message);toast('分享文案已复制')}
  catch{popup('copy','长按或选中复制',`<textarea readonly rows="4">${message}</textarea>${act('close','完成')}`);$('#dialog textarea').select()}
 }
+async function copyInvite(){
+ try{await navigator.clipboard.writeText($('#poster').dataset.invite);toast('邀请链接已复制')}
+ catch{popup('inviteLink','邀请链接',`<textarea readonly rows="3">${escapeHtml($('#poster').dataset.invite)}</textarea>${act('close','完成')}`);$('#dialog textarea').select()}
+}
+function mockReferral(){
+ const receiver='demo-new-user-001';
+ if(user.referrals.includes(receiver)){toast('同一演示用户已领取过奖励');return}
+ user.referrals.push(receiver);user.extraDays=(user.extraDays||0)+1;save();close();draw(true);share();toast('演示奖励已增加 1 天 VIP');
+}
 function turn(i){
  if(i<0||i>4)return;
  chapter=i;draw();
@@ -351,17 +423,21 @@ function reset(){
  popup('reset','重置本次演示？','<p>清除浏览器内保存的选票、会员记录和播放设置，重新体验完整流程。</p><div class="actions">'+act('close','取消','outline')+act('confirmReset','确认重置')+'</div>');
 }
 const actions={
- share,copy,close,rules,menu,reset,submit,claim,selection,
+ share,copy,copyInvite,close,rules,menu,reset,submit,claim,selection,mockReferral,
+ generate:startGeneration,search:()=>go('search'),backToPoll:()=>{pollTab='current';go('poll')},currentTab:()=>{pollTab='current';draw(true)},
+ accountContinue:()=>{user.account='demo';user.accountPromptSeen=true;save();close();toast('已使用演示账号继续')},
+ clearSearch:()=>{searchQuery='';draw();$('#titleSearch')?.focus()},
+ backToOrigin:()=>go(originPage),
  explore:()=>$('.taste').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}),
  poll:()=>go('poll'),vip:()=>go('vip'),review:()=>go('review'),
  next:()=>turn(chapter+1),prev:()=>turn(chapter-1),restart:()=>turn(0),
- back:()=>page==='review'?(chapter?turn(chapter-1):menu()):go('review'),
+ back:()=>page==='review'?(chapter?turn(chapter-1):menu()):page==='play'?go(originPage):page==='search'?go('poll'):go('home'),
  openApp:()=>{setMode('app');toast('已进入 App 演示，VIP 已同步')},
  demo:()=>settings(),appDemo:()=>{setMode('app');settings()},
  ads:()=>{user.adFree=!user.adFree;save();settings()},
  background:()=>{user.background=!user.background;save();settings()},
  cache:()=>{const i=user.queue.indexOf(previewId);if(i<0)user.queue.push(previewId);else user.queue.splice(i,1);save();settings();toast(i<0?'已模拟缓存到本机':'已移除模拟缓存')},
- confirmReset:()=>{user=empty();save();chapter=genre=season=previewId=0;activeHour=22;go('review');toast('已重置演示')},
+ confirmReset:()=>{user=empty();save();chapter=genre=previewId=activeWork=0;favoriteTab='post';pollTab='current';searchQuery='';activeContent=null;activeHour=22;go('home');toast('已重置演示')},
  save:()=>{const link=document.createElement('a');link.download='51视频-2026年度'+(page==='review'?'回顾':'评选')+'.png';link.href=$('#poster').src;link.click()}
 };
 document.addEventListener('click',e=>{
@@ -374,16 +450,25 @@ document.addEventListener('click',e=>{
  else if('chapter' in d)turn(+d.chapter);
  else if('genre' in d){genre=+d.genre;$('.taste').outerHTML=taste()}
  else if('hour' in d){activeHour=+d.hour;$('.hours').outerHTML=hours()}
- else if('season' in d){season=+d.season;$('.seasons').outerHTML=year()}
+ else if('favtab' in d){favoriteTab=d.favtab;user.favoriteTab=favoriteTab;save();$('.favorites').outerHTML=year()}
+ else if('pollTab' in d){pollTab=d.pollTab;draw(true)}
  else if('favorite' in d){
-   user.favorite=user.favorite===+d.favorite?null:+d.favorite;save();$('.seasons').outerHTML=year();
+   user.favorite=user.favorite===+d.favorite?null:+d.favorite;save();$('.favorites').outerHTML=year();
    toast(user.favorite===null?'已取消年度最爱':'已加入年度海报，投票时可快速选择');
  }
+ else if('openFilm' in d)openFilmPage(d.openFilm);
+ else if('openFavorite' in d){const item=favoritesByType[d.openFavorite];if(item){originPage=page;activeWork=item.id;activeContent=item;go('play')}}
  else if('film' in d)showFilm(+d.film);
  else if('pick' in d)pick(+d.pick);
- else if('filter' in d){const left=$('.filters').scrollLeft;filter=+d.filter;draw();$('.filters').scrollLeft=left}
  else if('benefit' in d){previewId=user.picks[0]??0;settings(+d.benefit)}
  else if('quality' in d){user.quality=d.quality;save();settings()}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='titleSearch'){
+  searchQuery=e.target.value;
+  const box=e.target.closest('.searchPage'),results=box?.querySelector('.searchResults');
+  if(results){const next=search();const parsed=document.createElement('div');parsed.innerHTML=next;results.innerHTML=parsed.querySelector('.searchResults').innerHTML}
+ }
 });
 document.addEventListener('keydown',e=>{
  if(modal){if(e.key==='Escape')close();return}
@@ -402,6 +487,7 @@ small.addEventListener('change',adapt);
 handheld.addEventListener('change',adapt);
 window.addEventListener('resize',resizePreview);
 $('#preview').addEventListener('change',e=>{previewWidth[mode]=+e.target.value;resizePreview()});
-window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(page!==(next||'review')){close();page=Object.hasOwn(pages,next)?next:'review';draw()}});
+window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(page!==(next||'home')){close();page=Object.hasOwn(pages,next)?next:'home';draw();if(page==='poll')promptForAccount()}});
 window.addEventListener('storage',e=>{if(e.key===storageKey){user=readData();close();draw(true)}});
 draw();
+if(page==='poll')promptForAccount();
