@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 182 148" fill="none">
+ <defs>
+  <linearGradient id="gold" x2=".9" y2="1"><stop stop-color="#fff7c8"/><stop offset=".32" stop-color="#ffdb82"/><stop offset=".68" stop-color="#eda337"/><stop offset="1" stop-color="#b56018"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#aa530e"/><stop offset=".27" stop-color="#e89a2b"/><stop offset=".48" stop-color="#ffe290"/><stop offset=".82" stop-color="#fffbd4"/><stop offset="1" stop-color="#e9a736"/></linearGradient>
+  <linearGradient id="base" x2=".97" y2=".16"><stop stop-color="#eb9e3a"/><stop offset=".31" stop-color="#fff5c7"/><stop offset=".68" stop-color="#fcc958"/><stop offset="1" stop-color="#b7651f"/></linearGradient>
+  <radialGradient id="light"><stop stop-color="#fffbd1"/><stop offset=".6" stop-color="#ffd768"/><stop offset="1" stop-color="#c77921"/></radialGradient>
+  <path id="spark" d="M0-10Q1-1 8 0 1 1 0 10-1 1-8 0-1-1 0-10" fill="#ffe7a1"/>
+ </defs>
+ <g transform="rotate(9 92 79)">
+  <ellipse cx="93" cy="118" rx="48" ry="8" fill="#0e292b" opacity=".3"/>
+  <path d="M29 51 64 68 90 27 116 68 155 47 137 106Q96 119 45 107Z" fill="url(#gold)" stroke="#fff3bb" stroke-width="2.4"/>
+  <path d="M30 51 74 77 48 106Z" fill="url(#beam)"/><path d="M30 51 64 68 74 77Z" fill="#b87020"/>
+  <path d="M48 106 90 27 93 109Z" fill="url(#beam)"/><path d="M90 27 137 106 93 109Z" fill="url(#gold)"/>
+  <path d="M155 47 111 79 137 106Z" fill="url(#beam)"/><path d="M155 47 116 68 111 79Z" fill="#b5631a"/>
+  <path d="M46 98Q95 108 138 96L137 108Q96 120 47 109Z" fill="#b76f21"/>
+  <path d="M45 101Q90 112 139 99L137 114Q91 127 49 116Z" fill="url(#base)" stroke="#ffe598" stroke-width="2"/>
+  <path d="M91 58 106 78 92 96 77 78Z" fill="#a96e25" stroke="#fff5ca" stroke-width="3"/>
+  <path d="M91 62 102 78 92 92 81 78Z" fill="#047267"/><path d="M91 62 92 81 81 78Z" fill="#7af8d2"/><path d="M91 62 102 78 92 81Z" fill="#23b69a"/>
+  <g fill="url(#light)" stroke="#fff2a8" stroke-width="1.5"><circle cx="90" cy="25" r="8"/><circle cx="29" cy="50" r="7"/><circle cx="155" cy="46" r="7"/></g>
+ </g>
+ <use xlink:href="#spark" x="53" y="23"/><use xlink:href="#spark" x="158" y="105"/><use xlink:href="#spark" x="18" y="92"/><circle cx="137" cy="23" r="2.5" fill="#ffce81"/>
+</svg>

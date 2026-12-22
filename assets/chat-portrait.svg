@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <title>微笑的长发女性</title>
+  <defs>
+    <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#ffe7c9"/><stop offset="1" stop-color="#ff9ba6"/></linearGradient>
+    <linearGradient id="hair" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#623842"/><stop offset=".38" stop-color="#3f2335"/><stop offset="1" stop-color="#241c33"/></linearGradient>
+    <linearGradient id="face" x2=".2" y2="1"><stop stop-color="#f3ae90"/><stop offset=".48" stop-color="#ffe6cc"/><stop offset="1" stop-color="#ffccad"/></linearGradient>
+    <radialGradient id="blush"><stop stop-color="#fc757c" stop-opacity=".78"/><stop offset="1" stop-color="#ff9595" stop-opacity="0"/></radialGradient>
+    <linearGradient id="rose" x2=".9" y2="1"><stop stop-color="#ff8693"/><stop offset="1" stop-color="#ba255d"/></linearGradient>
+    <g id="eye">
+      <path d="M-14 0Q-2-11 12 1Q-3 12-14 0" fill="#fff7ed"/>
+      <ellipse cy=".6" rx="6.4" ry="7" fill="#522933"/><circle cy="-.5" r="4.8" fill="#271928"/>
+      <circle cx="2" cy="-2.5" r="2.1" fill="white"/><path d="M-3 5q3 2 6 0" fill="none" stroke="#e59964" stroke-width="1.6"/>
+      <path d="M-18-5Q-15-2-11-5Q0-11 13 1Q0-5-14 2Z" fill="#301c27"/>
+      <path d="M-14-2l-3-6 7 5M-11-4l-2-5 6 4" fill="#301c27"/>
+      <path d="M-14-14Q-8-21 1-18L12-15Q12-12 8-13Q-6-17-14-14" fill="#663838"/>
+    </g>
+    <path id="glint" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#fff9df"/>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h200v200H0z"/>
+  <circle cx="54" cy="68" r="57" fill="#fff7df" opacity=".46"/>
+  <use href="#glint" x="19" y="86"/><use href="#glint" x="176" y="45"/>
+  <path fill="url(#hair)" d="M104 7Q159 5 166 63C172 100 160 112 182 134Q206 161 183 176L158 200H24Q37 186 21 164C1 137 40 123 35 81Q30 12 104 7"/>
+  <path fill="#241a2b" d="M62 66Q73 117 43 149L30 184L163 192Q185 160 153 128L136 66Z"/>
+  <path fill="url(#face)" d="M78 121H119L122 149Q128 155 153 162L167 200H32L49 164Q73 157 79 148Z"/>
+  <path fill="#db766d" opacity=".6" d="M78 126L119 122L120 143L79 157Z"/>
+  <g transform="rotate(-7 98 90)">
+    <path fill="#f49e88" d="M54 88C31 71 44 115 58 114M140 88C167 60 154 111 140 113"/>
+    <path fill="url(#face)" d="M48 75Q43 23 94 21Q147 21 145 76L137 111Q134 125 107 140Q99 145 90 142Q61 128 56 112Z"/>
+    <ellipse cx="67" cy="106" rx="19" ry="12" fill="url(#blush)"/><ellipse cx="125" cy="106" rx="19" ry="12" fill="url(#blush)"/>
+    <use href="#eye" transform="translate(74 89)"/><use href="#eye" transform="translate(118 89) scale(-1 1)"/>
+    <path d="M96 95L93 105Q92 109 99 108" fill="none" stroke="#df8b76" stroke-width="2" stroke-linecap="round"/>
+    <path fill="#ba3f52" d="M82 116Q87 118 94 115L98 116Q103 113 112 115Q98 134 82 116"/>
+    <path fill="#fff4e3" d="M86 117Q99 119 108 116Q98 125 86 117"/>
+    <path d="M94 123l6-.5" stroke="#ff9199" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="130" cy="99" r="1.4" fill="#6b3b33"/>
+    <path fill="url(#hair)" d="M108 15Q65-1 42 42Q20 74 57 117Q40 88 77 65Q101 52 108 34Q111 60 128 68Q145 78 143 99Q165 61 141 31Q126 12 108 15"/>
+    <path fill="#673841" d="M107 32Q100 65 68 71Q88 67 107 32M107 27Q112 60 134 75Q120 65 107 27"/>
+    <path fill="#a76561" opacity=".62" d="M48 70Q51 30 96 23Q74 30 48 70M55 67Q67 44 85 39L59 63M120 26Q142 35 148 61Q130 35 120 26"/>
+    <path d="M55 112q-4 6 0 10m90-13q4 9 0 13" stroke="#eda54a" stroke-width="3" fill="none"/>
+    <g fill="#fff4c8"><circle cx="55" cy="124" r="5"/><circle cx="145" cy="124" r="5"/></g>
+    <path d="M139 56l11-6m-7 13 10-5" fill="none" stroke="#ffe2a3" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <path fill="url(#rose)" d="M64 155Q73 171 101 187Q131 170 136 155Q174 162 182 200H16Q28 167 64 155"/>
+  <path fill="#fff2db" d="M62 153L49 161L80 186L91 180L101 187L115 177L122 184L151 161L136 153L101 185Z"/>
+  <path d="M76 158Q89 173 102 174Q119 169 126 156" fill="none" stroke="#ffefb8" stroke-width="2.5"/>
+  <use href="#glint" transform="translate(102 174) scale(.65)"/>
+  <path fill="url(#hair)" d="M43 87Q35 111 57 132Q80 151 58 175Q47 186 63 199Q32 189 49 163Q60 149 40 131Q31 118 43 87M151 83Q144 115 156 130Q176 151 154 175Q143 187 153 198Q135 190 142 170Q156 152 144 138Q131 122 151 83"/>
+  <path fill="none" stroke="#92565a" stroke-width="3" stroke-linecap="round" d="M39 117C43 137 74 142 55 168M149 127Q165 146 153 162"/>
+</svg>

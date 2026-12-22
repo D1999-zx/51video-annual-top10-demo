@@ -1,0 +1,24 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1600" height="256" viewBox="0 0 1600 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_83)">
+<path id="Vector" d="M0 0H1600V256H0V0Z" fill="url(#paint0_linear_0_83)"/>
+<g id="Group">
+<path id="Vector_2" d="M1890 130C1890 218.366 1679.57 290 1420 290C1160.43 290 950 218.366 950 130C950 41.6344 1160.43 -30 1420 -30C1679.57 -30 1890 41.6344 1890 130Z" stroke="#54CFB2" stroke-opacity="0.14"/>
+<path id="Vector_3" d="M1800 130C1800 199.036 1629.87 255 1420 255C1210.13 255 1040 199.036 1040 130C1040 60.9644 1210.13 5 1420 5C1629.87 5 1800 60.9644 1800 130Z" stroke="#54CFB2" stroke-opacity="0.14"/>
+<path id="Vector_4" d="M1700 130C1700 176.944 1574.64 215 1420 215C1265.36 215 1140 176.944 1140 130C1140 83.0558 1265.36 45 1420 45C1574.64 45 1700 83.0558 1700 130Z" stroke="#54CFB2" stroke-opacity="0.14"/>
+</g>
+<g id="Group_2">
+<path id="Vector_5" d="M1223.29 104.194L1409.58 57.7449C1422.44 54.5382 1435.47 62.3647 1438.68 75.2258L1458.51 154.79C1461.72 167.651 1453.89 180.677 1441.03 183.883L1254.74 230.332C1241.88 233.539 1228.85 225.712 1225.64 212.851L1205.81 133.287C1202.6 120.426 1210.43 107.401 1223.29 104.194Z" stroke-width="12" stroke="#7CE9CD" stroke-opacity="0.16"/>
+<path id="Vector_6" d="M1300.4 120.007L1368.55 137.028L1316.61 185.017L1300.4 120.007Z" stroke-width="8" stroke="#7CE9CD" stroke-opacity="0.16"/>
+</g>
+<path id="Vector_7" opacity="0.5" d="M310 354C376.274 354 430 300.274 430 234C430 167.726 376.274 114 310 114C243.726 114 190 167.726 190 234C190 300.274 243.726 354 310 354Z" fill="#0C4039"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_83" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#173333"/>
+<stop offset="1" stop-color="#124D46"/>
+</linearGradient>
+<clipPath id="clip0_0_83">
+<rect width="1600" height="256" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,36 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="576" height="276" viewBox="0 0 576 276" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#229;&#176;&#129;&#233;&#157;&#162;&#230;&#143;&#146;&#231;&#148;&#187;" clip-path="url(#clip0_0_49)">
+<path id="Vector" d="M0 0H576V276H0V0Z" fill="url(#paint0_linear_0_49)"/>
+<path id="Vector_2" opacity="0.9" d="M141.6 94.2C156.512 94.2 168.6 82.1117 168.6 67.2C168.6 52.2883 156.512 40.2 141.6 40.2C126.688 40.2 114.6 52.2883 114.6 67.2C114.6 82.1117 126.688 94.2 141.6 94.2Z" fill="#E1DACB"/>
+<path id="Vector_3" d="M0 180L90 93L187.8 165.6L261 109.8L385.8 187.8L457.2 136.2L576 211.2V276H0" fill="#43546A"/>
+<path id="Vector_4" d="M0 216L138 159.6L256.2 210.6L376.8 141L576 208.2V276H0" fill="#263B52"/>
+<path id="Vector_5" d="M360 198V85.8C360 73.8653 364.741 62.4193 373.18 53.9802C381.619 45.5411 393.065 40.8 405 40.8C416.935 40.8 428.381 45.5411 436.82 53.9802C445.259 62.4193 450 73.8653 450 85.8V198H360Z" fill="url(#paint1_linear_0_49)"/>
+<path id="Vector_6" opacity="0.22" d="M360 198L276.6 276H558.6L450 198" fill="#F5D7BC"/>
+<path id="Vector_7" opacity="0.3" d="M406.8 90.6H409.8V171.6H406.8V90.6Z" fill="#694D52"/>
+<path id="Vector_8" d="M403.8 124.8C404.794 124.8 405.6 123.994 405.6 123C405.6 122.006 404.794 121.2 403.8 121.2C402.806 121.2 402 122.006 402 123C402 123.994 402.806 124.8 403.8 124.8Z" fill="#694D52"/>
+<g id="Group">
+<path id="Vector_9" d="M54.6 49.2C55.2628 49.2 55.8 48.6627 55.8 48C55.8 47.3373 55.2628 46.8 54.6 46.8C53.9373 46.8 53.4 47.3373 53.4 48C53.4 48.6627 53.9373 49.2 54.6 49.2Z" fill="#D9D7E5"/>
+<path id="Vector_10" d="M231 64.2C231.663 64.2 232.2 63.6627 232.2 63C232.2 62.3373 231.663 61.8 231 61.8C230.337 61.8 229.8 62.3373 229.8 63C229.8 63.6627 230.337 64.2 231 64.2Z" fill="#D9D7E5"/>
+<path id="Vector_11" d="M292.2 30C292.863 30 293.4 29.4627 293.4 28.8C293.4 28.1373 292.863 27.6 292.2 27.6C291.537 27.6 291 28.1373 291 28.8C291 29.4627 291.537 30 292.2 30Z" fill="#D9D7E5"/>
+<path id="Vector_12" d="M513.6 59.4C514.263 59.4 514.8 58.8627 514.8 58.2C514.8 57.5373 514.263 57 513.6 57C512.937 57 512.4 57.5373 512.4 58.2C512.4 58.8627 512.937 59.4 513.6 59.4Z" fill="#D9D7E5"/>
+<path id="Vector_13" d="M474 29.4C474.663 29.4 475.2 28.8627 475.2 28.2C475.2 27.5373 474.663 27 474 27C473.337 27 472.8 27.5373 472.8 28.2C472.8 28.8627 473.337 29.4 474 29.4Z" fill="#D9D7E5"/>
+</g>
+<g id="Group_2">
+<path id="Vector_14" d="M264.6 112.2H290.4V130.8H264.6V112.2Z" fill="#EDE1CA"/>
+<path id="Vector_15" d="M264.6 112.2L277.2 122.4L290.4 112.2" stroke-width="1.2" stroke="#A89089"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_49" x1="0" y1="0" x2="344.688" y2="359.674" gradientUnits="userSpaceOnUse">
+<stop stop-color="#243D4E"/>
+<stop offset="1" stop-color="#65516A"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_49" x1="360" y1="40.8" x2="360" y2="198" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE7C6"/>
+<stop offset="1" stop-color="#E5AD9C"/>
+</linearGradient>
+<clipPath id="clip0_0_49">
+<rect width="576" height="276" fill="white"/>
+</clipPath>
+</defs>
+</svg>

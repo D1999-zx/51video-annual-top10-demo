@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 310 330">
+ <defs>
+  <linearGradient id="paper" x2=".4" y2="1"><stop stop-color="#fffdf3"/><stop offset="1" stop-color="#ffd696"/></linearGradient>
+  <linearGradient id="ruby" x2="1" y2=".5"><stop stop-color="#ff481f"/><stop offset=".6" stop-color="#d81513"/><stop offset="1" stop-color="#ff741a"/></linearGradient>
+  <linearGradient id="fold" x2=".7" y2="1"><stop stop-color="#ffc353"/><stop offset=".4" stop-color="#ff6813"/><stop offset="1" stop-color="#f22d0e"/></linearGradient>
+  <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffcd39"/><stop offset=".27" stop-color="#fff7b0"/><stop offset=".45" stop-color="#ffc131"/><stop offset=".7" stop-color="#ff8116"/><stop offset="1" stop-color="#ffd643"/></linearGradient>
+  <linearGradient id="ribbon" x2=".93" y2=".3"><stop stop-color="#fff5bd"/><stop offset=".4" stop-color="#ffac23"/><stop offset=".65" stop-color="#fff6c0"/><stop offset="1" stop-color="#ff9b12"/></linearGradient>
+  <g id="coin"><ellipse cx="4" cy="6" rx="35" ry="35" fill="#f76a0b"/><circle r="35" fill="url(#gold)" stroke="#ffea7d" stroke-width="2"/><circle r="28" fill="url(#gold)" stroke="#ed8504" stroke-width="2"/><path d="M-13-15 0 1 13-15M-13 0h26M-13 9h26M0 0v17" stroke="#e96507" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+  <path id="spark" d="M0-13Q1-1 10 0 1 1 0 13-1 1-10 0-1-1 0-13" fill="#ffeaa0"/>
+ </defs>
+ <g transform="translate(42 115) rotate(-13 143 119)">
+  <path d="M15 68 119-10Q136-23 152-10L258 68V256H15Z" fill="url(#ruby)" stroke="#ffb336" stroke-width="4"/>
+  <g transform="translate(42 18) rotate(13 105 110)"><rect width="214" height="166" rx="9" fill="#fda61b"/><rect x="3" y="-6" width="214" height="166" rx="9" fill="url(#paper)"/></g>
+  <g transform="translate(20 23) rotate(-6 111 72)"><rect y="5" width="230" height="157" rx="10" fill="#ffb52a"/><rect width="230" height="157" rx="10" fill="url(#paper)"/>
+    <path d="M19 22h106M19 38h68M19 53h34m-34 60h144" fill="none" stroke="#ffbc68" stroke-linecap="round" stroke-width="7"/>
+    <path fill="#ff9d46" d="M22 76h10v22H22zM38 69h10v29H38zM54 80h10v18H54zM70 60h10v38H70z"/>
+    <circle cx="176" cy="52" r="29" fill="#fe8132"/><path fill="#ffe395" d="M176 52V18a34 34 0 0 1 32 44z"/>
+  </g>
+  <path d="M15 68 150 157 258 68V250H15Z" fill="url(#fold)" stroke="#ffcb59" stroke-width="3"/>
+  <path d="M16 250V70L174 185Z" fill="url(#ruby)"/><path d="M258 68V260L36 222Z" fill="url(#fold)"/>
+  <use xlink:href="#coin" transform="translate(146 164) scale(.93)"/>
+ </g>
+ <path d="M-2 307Q34 370 128 298T345 250L346 331H-2Z" fill="url(#ribbon)"/>
+ <path d="M52 336C137 341 186 215 340 260L344 357H60Z" fill="url(#fold)"/>
+ <path d="M-20 270C40 358 62 318 90 300Q113 283 126 294L115 306Q107 301 95 313C48 357 2 316-20 290Z" fill="url(#ribbon)"/>
+ <use xlink:href="#coin" transform="translate(177 58) rotate(-34) scale(.78 1.02)"/>
+ <use xlink:href="#coin" transform="translate(61 146) rotate(23) scale(.84 1.1)"/>
+ <use xlink:href="#coin" transform="translate(273 169) rotate(33) scale(.64 .88)"/>
+ <use xlink:href="#coin" transform="translate(25 247) rotate(36) scale(.34 .53)"/>
+ <use xlink:href="#spark" x="116" y="84"/><use xlink:href="#spark" x="245" y="63"/><use xlink:href="#spark" x="57" y="205"/>
+</svg>
