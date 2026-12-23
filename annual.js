@@ -76,7 +76,7 @@ const previewWidth={h5:375,app:393};
 let manual=Object.hasOwn(views,initialView);
 let mode=manual?initialView:small.matches?'h5':'web';
 let page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
-let chapter=0,genre=0,favoriteTab=user.favoriteTab||'post',pollTab='current',searchQuery='',activeHour=22,modal='',lastFocus,notice,previewId=0,activeWork=0,activeContent=null,originPage='review',generationTimer=0;
+let chapter=0,genre=0,pollTab='current',searchQuery='',activeHour=22,modal='',lastFocus,notice,previewId=0,activeWork=0,activeContent=null,originPage='review',generationTimer=0;
 const mobile=()=>mode!=='web'||small.matches;
 const app=()=>mode==='app';
 const active=()=>user.claimed>0&&Date.now()<user.claimed+(7+(user.extraDays||0))*864e5;
@@ -175,11 +175,14 @@ function hours(){
  </article>`;
 }
 function year(){
- const item=favoritesByType[favoriteTab];
  const tabs=[['post','帖子','film'],['community','社区','community'],['comic','漫画','book'],['novel','小说','book']];
- return `<article class="panel favorites story">${eyebrow('star','我的最爱')}<h2>这一年，最常停留在<strong>喜欢的内容</strong></h2>
- <div class="favoriteTabs" role="tablist" aria-label="最爱内容类型">${tabs.map(([key,label,ic])=>`<button role="tab" data-favtab="${key}" aria-selected="${favoriteTab===key}">${icon(ic,16)}${label}</button>`).join('')}</div>
- ${item?`<button class="favoriteCard" data-open-favorite="${favoriteTab}"><img src="assets/${item.img}.webp" alt=""><span class="favoriteMeta"><small>${item.type} · ${item.views} 次观看</small><b>${item.title}</b><em>打开内容 ${icon('arrow',15)}</em></span></button><div class="favoriteActions"><button class="favorite" data-favorite="${item.id}" aria-pressed="${user.favorite===item.id}">${icon(user.favorite===item.id?'Check':'star',16)} ${user.favorite===item.id?'已设为年度最爱':'设为年度最爱'}</button></div>`:`<div class="favoriteEmpty">${icon('book',24)}<b>今年还没有小说观看记录</b><span>开始阅读后，这里会展示你最常看的作品。</span></div>`}</article>`;
+ return `<article class="panel favorites story">${eyebrow('star','我的最爱')}<h2>这一年，常看的<strong>都在这里</strong></h2>
+ <div class="favoriteGrid" role="list" aria-label="帖子、社区、漫画和小说观看偏好">${tabs.map(([key,label,ic])=>{
+  const item=favoritesByType[key];
+  return `<article class="favoriteTile" role="listitem" data-favorite-type="${key}"><div class="favoriteTileHead">${icon(ic,17)}<b>${label}</b>${item?`<span>${item.views} 次观看</span>`:''}</div>
+   ${item?`<button class="favoriteCard" data-open-favorite="${key}" aria-label="打开${label}年度最常观看内容《${item.title}》"><img src="assets/${item.img}.webp" alt=""><span class="favoriteMeta"><b>${item.title}</b><em>打开内容 ${icon('arrow',14)}</em></span></button><button class="favorite favoriteAction" data-favorite="${item.id}" aria-pressed="${user.favorite===item.id}">${icon(user.favorite===item.id?'Check':'star',15)} ${user.favorite===item.id?'已设为年度最爱':'设为年度最爱'}</button>`:`<div class="favoriteEmpty">${icon(ic,22)}<b>今年还没有${label}观看记录</b><span>有观看记录后，会展示你最常看的内容。</span></div>`}
+  </article>`;
+ }).join('')}</div></article>`;
 }
 function personaForYear(){
  const nightShare=.37,nightDays=48;
@@ -437,7 +440,7 @@ const actions={
  ads:()=>{user.adFree=!user.adFree;save();settings()},
  background:()=>{user.background=!user.background;save();settings()},
  cache:()=>{const i=user.queue.indexOf(previewId);if(i<0)user.queue.push(previewId);else user.queue.splice(i,1);save();settings();toast(i<0?'已模拟缓存到本机':'已移除模拟缓存')},
- confirmReset:()=>{user=empty();save();chapter=genre=previewId=activeWork=0;favoriteTab='post';pollTab='current';searchQuery='';activeContent=null;activeHour=22;go('home');toast('已重置演示')},
+ confirmReset:()=>{user=empty();save();chapter=genre=previewId=activeWork=0;pollTab='current';searchQuery='';activeContent=null;activeHour=22;go('home');toast('已重置演示')},
  save:()=>{const link=document.createElement('a');link.download='51视频-2026年度'+(page==='review'?'回顾':'评选')+'.png';link.href=$('#poster').src;link.click()}
 };
 document.addEventListener('click',e=>{
@@ -450,7 +453,6 @@ document.addEventListener('click',e=>{
  else if('chapter' in d)turn(+d.chapter);
  else if('genre' in d){genre=+d.genre;$('.taste').outerHTML=taste()}
  else if('hour' in d){activeHour=+d.hour;$('.hours').outerHTML=hours()}
- else if('favtab' in d){favoriteTab=d.favtab;user.favoriteTab=favoriteTab;save();$('.favorites').outerHTML=year()}
  else if('pollTab' in d){pollTab=d.pollTab;draw(true)}
  else if('favorite' in d){
    user.favorite=user.favorite===+d.favorite?null:+d.favorite;save();$('.favorites').outerHTML=year();
