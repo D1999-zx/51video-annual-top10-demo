@@ -529,7 +529,7 @@ textarea{width:100%;resize:vertical;font:15px/1.6 inherit;border:1px solid var(-
 .homeIntro h1 strong{color:var(--lav)}
 .homeIntro>div>p{color:var(--muted);margin-bottom:22px}
 .homePost{display:grid;grid-template-columns:minmax(250px,.9fr) 1.1fr;overflow:hidden;margin-top:35px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(120deg,#181b30,#111425)}
-.homePostCover{position:relative;min-height:260px;text-align:left;overflow:hidden}
+.homePostCover{position:relative;min-height:260px;text-align:left;overflow:hidden;cursor:default}
 .homePostCover:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#090b19e8)}
 .homePostCover img{position:absolute;inset:0;width:100%;height:100%}
 .homePostCover span,.homePostCover b{position:absolute;z-index:1;left:24px}
@@ -568,6 +568,9 @@ textarea{width:100%;resize:vertical;font:15px/1.6 inherit;border:1px solid var(-
 .pollTabs>[role=tab]{min-height:40px;padding:0 17px;border-radius:24px;background:#181c31;color:#abb4d0}
 .pollTabs>[aria-selected=true]{background:#c8b1ff;color:#211837;font-weight:700}
 .pollTabs .searchShortcut{display:flex;align-items:center;gap:8px;margin-left:auto;padding:0 14px;color:#d7c8ff;font-size:13px}
+.publicMeta{display:grid;grid-template-columns:minmax(78px,.45fr) minmax(0,1fr);gap:12px;margin-top:5px;color:#a4acc5;font-size:12px;line-height:1.4}
+.publicMeta span:first-child{color:#d7c8ff}
+.publicMeta span:last-child{min-width:0;white-space:nowrap}
 .boardIntro{display:flex;align-items:baseline;gap:12px;padding:2px 4px 12px}
 .boardIntro b{font-size:17px}
 .boardIntro span{font-size:12px;color:var(--muted)}
@@ -678,8 +681,9 @@ textarea{width:100%;resize:vertical;font:15px/1.6 inherit;border:1px solid var(-
 body:not([data-mode=app]) #preview,body:not([data-mode=app]) #dock{display:none}
 .emulate[data-mode=h5] #device{height:min(812px,calc(100dvh - 36px));width:375px}
 body:not(.mobile) .frame{max-width:1000px}
-.publicHeader,.boardHead,.boardHead button,.boardHead h2,.downloadWork{display:flex;align-items:center}
+.publicHeader,.publicHeaderActions,.boardHead,.boardHead button,.boardHead h2,.downloadWork{display:flex;align-items:center}
 .publicHeader,.boardHead{justify-content:space-between}
+.publicHeaderActions{gap:10px;margin-left:auto}
 .publicHeader{min-height:66px}
 .publicHeader .btn{min-height:38px;padding:0 19px;font-size:14px}
 .publicBoard{padding:24px 0 max(30px,env(safe-area-inset-bottom))}
@@ -720,6 +724,9 @@ body:not([data-mode=app]) .searchResults,body:not([data-mode=app]) .searchBox{ma
 .mobile .publicHeader .logo{font-size:16px;gap:3px}
 .mobile .publicHeader .logo i{font-size:28px}
 .mobile .publicHeader .btn{min-height:34px;padding:0 14px;gap:6px;font-size:13px}
+.mobile .publicHeaderActions{gap:6px}
+.mobile .publicHeader .switch button{padding:4px 6px;font-size:11px}
+.mobile .publicHeader .switch{padding:2px}
 .mobile .publicBoard{padding:12px 12px max(24px,env(safe-area-inset-bottom))}
 .mobile .campaign{padding:22px 18px;border-radius:15px;background-size:auto,100% auto;background-image:linear-gradient(90deg,#211c46f7,#211c46b8 53%,#231e4d40),url('assets/concert.webp')}
 .mobile .campaign h1{font-size:clamp(25px,7.3cqw,32px)}
@@ -735,6 +742,8 @@ body:not([data-mode=app]) .searchResults,body:not([data-mode=app]) .searchBox{ma
 .mobile:not([data-mode=app]) .cover svg{right:4px;bottom:4px;width:16px;height:16px}
 .mobile:not([data-mode=app]) .cover img{border-radius:8px}
 .mobile:not([data-mode=app]) .title small span{display:none}
+.mobile:not([data-mode=app]) .publicMeta{grid-template-columns:1fr;gap:1px;font-size:10px;margin-top:3px}
+.mobile:not([data-mode=app]) .publicMeta span:last-child{white-space:normal}
 .mobile:not([data-mode=app]) .title .mcount{font-size:12px;color:#c4cce1;margin-top:3px}
 .mobile:not([data-mode=app]) .choose{min-width:60px;font-size:13px;min-height:36px}
 .mobile #dialog.downloadGuide p.hint{margin-bottom:0}

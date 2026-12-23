@@ -38,6 +38,9 @@ const films = [
   ['城市，下一站','city',5,1490,'阿澈的镜头','每一站都有人下车，也有人刚刚出发。']
 ].map(([name,img,type,votes,author,story],id)=>({name,img,type,votes,author,story,id}));
 const times = [15,9,5,2,1,2,5,9,12,7,7,10,20,16,10,9,11,18,20,25,38,47,68,57];
+const publicDates = ['12月18日','12月16日','12月12日','12月09日','12月05日','12月02日','11月28日','11月24日','11月20日','11月16日','11月12日','11月08日','11月04日','10月30日','10月26日','10月22日','10月18日','10月14日','10月10日','10月06日','09月28日','09月22日','09月16日','09月10日'];
+const publicHeats = [98,95,91,88,84,81,78,75,72,69,67,64,61,58,55,52,49,46,43,40,37,34,31,28];
+const publicComments = [286,241,198,176,159,143,128,116,104,96,89,83,76,69,63,58,52,47,42,38,34,29,25,21];
 const extra = {
   arrow:'M4 12h16m-6-6 6 6-6 6',back:'m15 5-7 7 7 7',close:'m6 6 12 12M18 6 6 18',
   share:'M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2',
@@ -124,7 +127,7 @@ function header(){
  resizePreview();
  $('#status').innerHTML=emulate&&app()?'<b>9:41</b><span></span><svg aria-hidden="true" viewBox="0 0 85 16" width="73" height="17" fill="currentColor"><path d="M2 10h3v5H2zM7 7h3v8H7zM12 4h3v11h-3zM17 1h3v14h-3zM26 5q10-9 21 0l-2.2 2q-8-7-16.5 0zM30 9q7-6 13 0l-2.3 2Q37 7 32 11zM34 12q3-3 5 0l-2.5 3Z"/><rect x="54" y="2" width="25" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="56" y="4" width="21" height="8" rx="1.5"/><path d="M81 6v4q4-2 0-4"/></svg>':'';
  if(!app()){
-  $('#header').innerHTML=`<div class="frame publicHeader">${logo}${act('download',icon('Download',16)+' 下载 App')}</div>`;
+  $('#header').innerHTML=`<div class="frame publicHeader">${logo}<div class="publicHeaderActions">${switcher()}${act('download',icon('Download',16)+' 下载 App')}</div></div>`;
   return;
  }
  $('#header').innerHTML=`<div class="mobileHead">${page==='home'?logo:round('back','back','返回')}<b>${page==='review'?'我的年度回顾':pages[page]}</b><div>${page==='review'||page==='poll'?round('share','share','分享'):''}${round('menu','more','活动菜单与切换端')}</div></div>`;
@@ -217,7 +220,7 @@ function review(){
 function home(){
  const f=films[0];
  if(!app())return `<div class="frame homePage"><section class="homeIntro"><div>${eyebrow('star','51 视频 · 年度特别企划')}<h1>你的 2026，<strong>值得回看</strong></h1><p>从年度热门作品开始，看看今年有哪些故事值得再看一次。</p><div class="actions">${act('openBoard','查看年度 TOP 10 '+icon('arrow',16))}</div></div>
- <article class="homePost"><button class="homePostCover" data-film="${f.id}" aria-label="播放第一部年度精选作品：${f.name}"><img src="${photo(f)}" alt="${f.name}封面"><span>年度精选作品 · 2026</span><b>${f.name}</b></button><div class="homePostText"><small>第一部年度精选作品</small><h2>从这一部开始，看看年度热门作品</h2><p>点击作品封面可观看作品预览。想参与评选，可前往 App 选择作品并领取 7 天 VIP。</p><button data-do="openBoard">浏览年度 TOP 10 ${icon('arrow',16)}</button></div></article>
+ <article class="homePost"><div class="homePostCover" aria-label="年度精选作品：${f.name}"><img src="${photo(f)}" alt="${f.name}封面"><span>年度精选作品 · 2026</span><b>${f.name}</b></div><div class="homePostText"><small>第一部年度精选作品</small><h2>从这一部开始，看看年度热门作品</h2><p>想参与评选，可前往 App 选择作品并领取 7 天 VIP。</p><button data-do="openBoard">浏览年度 TOP 10 ${icon('arrow',16)}</button></div></article>
  </section></div>`;
  return `<div class="frame homePage"><section class="homeIntro"><div>${eyebrow('star','51 视频 · 年度特别企划')}<h1>你的 2026，<strong>值得回看</strong></h1><p>从这一年看过的内容里，找回那些让你停留的瞬间。</p><div class="actions">${act('generate','生成我的年度回顾 '+icon('arrow',16))}${act('poll','参加年度 TOP 10','outline')}</div></div>
  <article class="homePost"><button class="homePostCover" data-do="generate" aria-label="打开第一条年度回顾示例"><img src="${photo(f)}" alt="城市夜行计划封面"><span>年度回顾示例 · 2026</span><b>${f.name}</b></button><div class="homePostText"><small>第一条年度回顾</small><h2>从这一部开始，看看你的年度故事</h2><p>点击打开后，系统会整理观看记录并生成专属回顾。</p><button data-do="generate">查看年度回顾 ${icon('arrow',16)}</button></div></article>
@@ -231,10 +234,11 @@ function play(){
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function filmRow(f,rank){
  const votes=total(f).toLocaleString('zh-CN')+' 票';
+ const publicMeta=app()?`<small>${filmTag(f)}<span> · ${f.author}</span></small>`:`<span class="publicMeta"><span>${filmTag(f)}</span><span>${publicDates[f.id]} · 热度 ${publicHeats[f.id]} · 评论 ${publicComments[f.id]}</span></span>`;
  return `<article class="row" data-work="${f.id}">
   <div class="rank r${rank}">${String(rank).padStart(2,'0')}</div>
   <button class="cover" data-film="${f.id}" aria-label="${app()?'查看':'播放预览'}${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button>
-  <button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)}<span> · ${f.author}</span></small><small class="mcount">${votes}</small></button>
+  <button class="title" data-film="${f.id}"><b>${f.name}</b>${publicMeta}<small class="mcount">${votes}</small></button>
   <div class="count">${votes}</div>${selectBtn(f)}
  </article>`;
 }
@@ -276,9 +280,7 @@ function publicBoard(){
    <p>在 App 为 3 部作品投票，领 <strong>7 天 VIP</strong></p>
   </section>
   <section class="currentBoard" aria-label="当前榜单">
-   <div class="boardHead"><h2>当前榜单 <small>前 20 名</small></h2>
-    <button data-do="search">${icon('search',17)}搜索作品</button>
-   </div>${currentBoard()}
+   <div class="boardHead"><h2>当前榜单 <small>前 20 名</small></h2></div>${currentBoard()}
   </section>
  </div>`;
 }
