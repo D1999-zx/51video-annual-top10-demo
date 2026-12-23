@@ -77,11 +77,11 @@ let manual=Object.hasOwn(views,initialView);
 let mode=manual?initialView:small.matches?'h5':'web';
 const app=()=>mode==='app';
 function route(target){
- if(!app())return target==='search'?'search':'poll';
+ if(!app())return target==='home'?'home':target==='search'?'search':'poll';
  return Object.hasOwn(pages,target)?target:'home';
 }
 function readRoute(){
- const raw=location.hash.slice(1),next=route(raw);
+ const raw=location.hash.slice(1),next=route(raw||'home');
  if(raw&&raw!==next)history.replaceState(history.state,'','#'+next);
  return next;
 }
@@ -216,6 +216,9 @@ function review(){
 
 function home(){
  const f=films[0];
+ if(!app())return `<div class="frame homePage"><section class="homeIntro"><div>${eyebrow('star','51 视频 · 年度特别企划')}<h1>你的 2026，<strong>值得回看</strong></h1><p>从年度热门作品开始，看看今年有哪些故事值得再看一次。</p><div class="actions">${act('openBoard','查看年度 TOP 10 '+icon('arrow',16))}</div></div>
+ <article class="homePost"><button class="homePostCover" data-film="${f.id}" aria-label="播放第一部年度精选作品：${f.name}"><img src="${photo(f)}" alt="${f.name}封面"><span>年度精选作品 · 2026</span><b>${f.name}</b></button><div class="homePostText"><small>第一部年度精选作品</small><h2>从这一部开始，看看年度热门作品</h2><p>点击作品封面可观看作品预览。想参与评选，可前往 App 选择作品并领取 7 天 VIP。</p><button data-do="openBoard">浏览年度 TOP 10 ${icon('arrow',16)}</button></div></article>
+ </section></div>`;
  return `<div class="frame homePage"><section class="homeIntro"><div>${eyebrow('star','51 视频 · 年度特别企划')}<h1>你的 2026，<strong>值得回看</strong></h1><p>从这一年看过的内容里，找回那些让你停留的瞬间。</p><div class="actions">${act('generate','生成我的年度回顾 '+icon('arrow',16))}${act('poll','参加年度 TOP 10','outline')}</div></div>
  <article class="homePost"><button class="homePostCover" data-do="generate" aria-label="打开第一条年度回顾示例"><img src="${photo(f)}" alt="城市夜行计划封面"><span>年度回顾示例 · 2026</span><b>${f.name}</b></button><div class="homePostText"><small>第一条年度回顾</small><h2>从这一部开始，看看你的年度故事</h2><p>点击打开后，系统会整理观看记录并生成专属回顾。</p><button data-do="generate">查看年度回顾 ${icon('arrow',16)}</button></div></article>
  <div class="homeLinks"><button data-page="review">${icon('Sparkles',20)}我的年度回顾</button><button data-page="poll">${icon('Trophy',20)}年度 TOP 10</button><button data-page="vip">${icon('crown',20)}我的 VIP</button></div></section></div>`;
@@ -495,7 +498,7 @@ const actions={
  clearSearch:()=>{searchQuery='';draw();$('#titleSearch')?.focus()},
  backToOrigin:()=>go(originPage),
  explore:()=>$('.taste').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}),
- poll:()=>go('poll'),vip:()=>go('vip'),review:()=>go('review'),
+ poll:()=>go('poll'),openBoard:()=>go('poll'),vip:()=>go('vip'),review:()=>go('review'),
  next:()=>turn(chapter+1),prev:()=>turn(chapter-1),restart:()=>turn(0),
  back:()=>page==='review'?(chapter?turn(chapter-1):menu()):page==='play'?go(originPage):page==='search'?go('poll'):go('home'),
  openApp:()=>{setMode('app');toast('已进入 App 演示，VIP 已同步')},
