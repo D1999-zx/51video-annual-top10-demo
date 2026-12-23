@@ -180,7 +180,7 @@ function year(){
  <div class="favoriteGrid" role="list" aria-label="帖子、社区、漫画和小说观看偏好">${tabs.map(([key,label,ic])=>{
   const item=favoritesByType[key];
   return `<article class="favoriteTile" role="listitem" data-favorite-type="${key}"><div class="favoriteTileHead">${icon(ic,17)}<b>${label}</b>${item?`<span>${item.views} 次观看</span>`:''}</div>
-   ${item?`<button class="favoriteCard" data-open-favorite="${key}" aria-label="打开${label}年度最常观看内容《${item.title}》"><img src="assets/${item.img}.webp" alt=""><span class="favoriteMeta"><b>${item.title}</b><em>打开内容 ${icon('arrow',14)}</em></span></button><button class="favorite favoriteAction" data-favorite="${item.id}" aria-pressed="${user.favorite===item.id}">${icon(user.favorite===item.id?'Check':'star',15)} ${user.favorite===item.id?'已设为年度最爱':'设为年度最爱'}</button>`:`<div class="favoriteEmpty">${icon(ic,22)}<b>今年还没有${label}观看记录</b><span>有观看记录后，会展示你最常看的内容。</span></div>`}
+   ${item?`<button class="favoriteCard" data-open-favorite="${key}" aria-label="打开${label}年度最常观看内容《${item.title}》"><img src="assets/${item.img}.webp" alt=""><span class="favoriteMeta"><b>${item.title}</b><em>打开内容 ${icon('arrow',14)}</em></span></button>`:`<div class="favoriteEmpty">${icon(ic,22)}<b>今年还没有${label}观看记录</b><span>有观看记录后，会展示你最常看的内容。</span></div>`}
   </article>`;
  }).join('')}</div></article>`;
 }
@@ -454,10 +454,6 @@ document.addEventListener('click',e=>{
  else if('genre' in d){genre=+d.genre;$('.taste').outerHTML=taste()}
  else if('hour' in d){activeHour=+d.hour;$('.hours').outerHTML=hours()}
  else if('pollTab' in d){pollTab=d.pollTab;draw(true)}
- else if('favorite' in d){
-   user.favorite=user.favorite===+d.favorite?null:+d.favorite;save();$('.favorites').outerHTML=year();
-   toast(user.favorite===null?'已取消年度最爱':'已加入年度海报，投票时可快速选择');
- }
  else if('openFilm' in d)openFilmPage(d.openFilm);
  else if('openFavorite' in d){const item=favoritesByType[d.openFavorite];if(item){originPage=page;activeWork=item.id;activeContent=item;go('play')}}
  else if('film' in d)showFilm(+d.film);
