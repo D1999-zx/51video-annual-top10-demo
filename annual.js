@@ -70,15 +70,24 @@ const save=()=>{try{localStorage.setItem(storageKey,JSON.stringify(user))}catch{
 const params=new URLSearchParams(location.search);
 const small=matchMedia('(max-width: 720px), (max-width: 1024px) and (max-height: 540px)');
 const handheld=matchMedia('(pointer:coarse) and (max-width: 1180px)');
-const initialView=location.protocol==='file:'&&history.state?.view||params.get('view');
+const initialView=params.get('view');
 const widths=[360,375,393,430],heights=[800,812,852,932];
 const previewWidth={h5:375,app:393};
 let manual=Object.hasOwn(views,initialView);
 let mode=manual?initialView:small.matches?'h5':'web';
-let page=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'home';
+const app=()=>mode==='app';
+function route(target){
+ if(!app())return target==='search'?'search':'poll';
+ return Object.hasOwn(pages,target)?target:'home';
+}
+function readRoute(){
+ const raw=location.hash.slice(1),next=route(raw);
+ if(raw&&raw!==next)history.replaceState(history.state,'','#'+next);
+ return next;
+}
+let page=readRoute();
 let chapter=0,genre=0,pollTab='current',searchQuery='',activeHour=22,modal='',lastFocus,notice,previewId=0,activeWork=0,activeContent=null,originPage='review',generationTimer=0;
 const mobile=()=>mode!=='web'||small.matches;
-const app=()=>mode==='app';
 const active=()=>user.claimed>0&&Date.now()<user.claimed+(7+(user.extraDays||0))*864e5;
 const favoritesByType={
  post:{type:'帖子',id:0,title:'城市夜行计划',img:'city',views:18},
@@ -90,7 +99,6 @@ const watchHistory={0:18,1:14,2:7,3:12,4:8,5:11,6:5,7:6,8:4,9:3,10:5,11:3,12:7,1
 const lateWatch={filmId:5,time:'02:17'};
 const photo=f=>'assets/'+f.img+'.webp';
 const filmTag=f=>genres[f.type][0];
-const avatar='<img class="avatar" alt="" src="assets/avatar.webp">';
 const logo='<button class="logo" data-page="home" aria-label="51视频活动首页"><i>51</i>视频</button>';
 const act=(action,text,cls='primary')=>`<button class="btn ${cls}" data-do="${action}">${text}</button>`;
 const round=(action,name,label)=>`<button class="round" data-do="${action}" aria-label="${label}" title="${label}">${icon(name,20)}</button>`;
@@ -112,12 +120,14 @@ function header(){
  document.body.classList.toggle('mobile',mobile());
  document.body.classList.toggle('emulate',emulate);
  document.body.dataset.page=page;
- $('#preview').innerHTML=emulate?`<div>${logo}<span>年度活动演示</span></div>${switcher()}<div><label class="sizePicker"><span id="previewSize"></span>${icon('down',14)}<select aria-label="选择手机预览宽度">${widths.map(w=>'<option '+(w===previewWidth[mode]?'selected':'')+' value="'+w+'">'+w+' px</option>').join('')}</select></label>${round('reset','RefreshCw','重置演示')}</div>`:'';
+ $('#preview').innerHTML=emulate&&app()?`<div>${logo}<span>年度活动演示</span></div>${switcher()}<div><label class="sizePicker"><span id="previewSize"></span>${icon('down',14)}<select aria-label="选择手机预览宽度">${widths.map(w=>'<option '+(w===previewWidth[mode]?'selected':'')+' value="'+w+'">'+w+' px</option>').join('')}</select></label>${round('reset','RefreshCw','重置演示')}</div>`:'';
  resizePreview();
  $('#status').innerHTML=emulate&&app()?'<b>9:41</b><span></span><svg aria-hidden="true" viewBox="0 0 85 16" width="73" height="17" fill="currentColor"><path d="M2 10h3v5H2zM7 7h3v8H7zM12 4h3v11h-3zM17 1h3v14h-3zM26 5q10-9 21 0l-2.2 2q-8-7-16.5 0zM30 9q7-6 13 0l-2.3 2Q37 7 32 11zM34 12q3-3 5 0l-2.5 3Z"/><rect x="54" y="2" width="25" height="12" rx="3" fill="none" stroke="currentColor"/><rect x="56" y="4" width="21" height="8" rx="1.5"/><path d="M81 6v4q4-2 0-4"/></svg>':'';
- $('#header').innerHTML=mobile()?
- `<div class="mobileHead">${page==='home'||page==='review'&&!app()?logo:round('back','back','返回')}<b>${page==='review'?'我的年度回顾':pages[page]}</b><div>${page==='review'||page==='poll'?round('share','share','分享'):''}${round('menu','more','活动菜单与切换端')}</div></div>`:
- `<div class="frame navline">${logo}${nav()}<div class="navright">${switcher()}<button data-do="rules">活动规则</button><button class="profile" data-do="menu" aria-label="账户与演示设置">${avatar}星河${icon('down',15)}</button></div></div>`;
+ if(!app()){
+  $('#header').innerHTML=`<div class="frame publicHeader">${logo}${act('download',icon('Download',16)+' 下载 App')}</div>`;
+  return;
+ }
+ $('#header').innerHTML=`<div class="mobileHead">${page==='home'?logo:round('back','back','返回')}<b>${page==='review'?'我的年度回顾':pages[page]}</b><div>${page==='review'||page==='poll'?round('share','share','分享'):''}${round('menu','more','活动菜单与切换端')}</div></div>`;
 }
 function rewardAction(compact=false){
  if(user.claimed)return act('vip',active()?'查看我的 VIP':'查看会员记录');
@@ -216,17 +226,33 @@ function play(){
  return `<div class="frame sub playPage"><article class="playCard"><img class="playCover" src="${cover}" alt="${title}封面"><div class="playInfo"><div class="eyebrow">${type} · ${f.author}</div><h1>${title}</h1><p>${f.story}</p><div class="playMeta">年度热度 ${f.votes.toLocaleString()} · 你的观看记录 ${watchHistory[f.id]||0} 次</div><div class="actions">${act('backToOrigin','返回上一页','outline')}${act('poll','参加年度投票 '+icon('arrow',16))}</div></div></article><p class="hint">作品详情为演示页面，视频播放内容未接入。</p></div>`;
 }
 function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function search(){
+function filmRow(f,rank){
+ const votes=total(f).toLocaleString('zh-CN')+' 票';
+ return `<article class="row" data-work="${f.id}">
+  <div class="rank r${rank}">${String(rank).padStart(2,'0')}</div>
+  <button class="cover" data-film="${f.id}" aria-label="${app()?'查看':'播放预览'}${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button>
+  <button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)}<span> · ${f.author}</span></small><small class="mcount">${votes}</small></button>
+  <div class="count">${votes}</div>${selectBtn(f)}
+ </article>`;
+}
+function searchResults(){
  const q=searchQuery.trim().toLocaleLowerCase('zh-CN');
- const results=q?films.filter(f=>f.name.toLocaleLowerCase('zh-CN').includes(q)):[];
- return `<div class="frame sub searchPage"><div class="searchHead"><div class="eyebrow">${icon('search',18)}搜索年度候选作品</div><h1>喜欢的作品，<strong>也可以在这里找到</strong></h1><p>按作品名称搜索，当前榜单外的候选作品也可加入选票。</p></div>
- <label class="searchBox">${icon('search',20)}<input id="titleSearch" type="text" value="${escapeHtml(searchQuery)}" placeholder="输入作品名称" autocomplete="off"><button data-do="clearSearch" aria-label="清除搜索">${icon('close',17)}</button></label>
- <div class="searchResults">${q?`<div class="resultHead">${results.length?`找到 ${results.length} 部作品`:'没有找到匹配作品'}</div>${results.map(f=>{const rank=ordered().findIndex(x=>x.id===f.id)+1;return `<article class="row"><div class="rank">${String(rank).padStart(2,'0')}</div><button class="cover" data-film="${f.id}" aria-label="查看${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button><button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)} · ${f.author}</small></button><div class="count">${total(f).toLocaleString()} 票</div>${selectBtn(f)}</article>`}).join('')||'<div class="searchEmpty">试试缩短关键词，或检查作品名称。</div>'}`:'<div class="searchEmpty">输入名称，搜索当前榜单和榜外提名作品。</div>'}</div>
- <button class="backLink" data-do="backToPoll">${icon('back',16)}返回当前榜单</button></div>`;
+ if(!q)return '<div class="searchEmpty">输入名称，搜索当前榜单和榜外提名作品。</div>';
+ const list=ordered();
+ const rows=list.map((f,i)=>f.name.toLocaleLowerCase('zh-CN').includes(q)?filmRow(f,i+1):'').filter(Boolean);
+ if(!rows.length)return '<div class="searchEmpty">没有找到匹配作品，请试试其他关键词。</div>';
+ return `<div class="resultHead">找到 ${rows.length} 部作品</div><div class="filmList">${rows.join('')}</div>`;
+}
+function search(){
+ return `<div class="frame sub searchPage">${app()?`<div class="searchHead"><div class="eyebrow">${icon('search',18)}搜索年度候选作品</div><h1>喜欢的作品，<strong>也可以在这里找到</strong></h1><p>按作品名称搜索，当前榜单外的候选作品也可加入选票。</p></div>`:`<button class="backLink" data-do="backToPoll">${icon('back',16)}返回年度 TOP 10</button>`}
+ <div class="searchBox">${icon('search',20)}<input id="titleSearch" type="search" aria-label="搜索作品" value="${escapeHtml(searchQuery)}" placeholder="输入作品名称" autocomplete="off"><button data-do="clearSearch" aria-label="清除搜索">${icon('close',17)}</button></div>
+ <div class="searchResults" aria-live="polite">${searchResults()}</div>
+ ${app()?`<button class="backLink" data-do="backToPoll">${icon('back',16)}返回当前榜单</button>`:''}</div>`;
 }
 function total(f){return f.votes+Number(user.submitted&&user.picks.includes(f.id))}
 function ordered(){return [...films].sort((a,b)=>total(b)-total(a)||a.id-b.id)}
 function selectBtn(f){
+ if(!app())return `<button class="choose" data-vote="${f.id}" aria-label="为《${f.name}》投票">投票</button>`;
  const chosen=user.picks.includes(f.id);
  return user.submitted?`<span class="done">${chosen?icon('Check',14)+' 已投':'—'}</span>`:`<button class="choose" data-pick="${f.id}" aria-pressed="${chosen}" aria-label="${chosen?'取消选择':'选择'}${f.name}">${icon(chosen?'Check':'Plus',15)}${chosen?'已选':'选TA'}</button>`;
 }
@@ -235,13 +261,23 @@ function ballot(tiny){
  const submit=user.submitted?rewardAction():`<button class="btn primary" data-do="submit" ${n!==3?'disabled':''}>提交投票${tiny?'':'，领 7 天 VIP'}</button>`;
  return `<div class="ballot bar"><div><b>${user.submitted?'投票已完成':'已选 '+n+' / 3'}</b><button data-do="selection">${user.submitted?'查看选票':'查看已选'} ${icon('ChevronRight',13)}</button></div>${submit}</div>`;
 }
-function ballotSummary(){
- const n=user.picks.length;
- return `<div class="voteSummary"><div class="voteSummaryInfo"><b>${user.submitted?'投票已完成':'已选 '+n+' / 3 部'}</b><small>${user.submitted?'感谢参与年度评选':'每个账号限投一次，提交后可领 7 天 VIP'}</small></div><div class="voteChips">${user.picks.map(id=>`<span><img src="${photo(films[id])}" alt=""><b>${films[id].name}</b>${user.submitted?'':`<button data-pick="${id}" aria-label="移除${films[id].name}">${icon('close',14)}</button>`}</span>`).join('')}${!n?'<span class="votePlaceholder">选择 3 部作品后提交</span>':''}</div>${user.submitted?rewardAction(true):`<button class="btn primary" data-do="submit" ${n!==3?'disabled':''}>提交投票，领 7 天 VIP</button>`}</div>`;
-}
 function currentBoard(){
  const list=ordered().slice(0,20);
- return `<div class="boardIntro"><b>当前榜单</b><span>显示票数排名前 20 名 · 选择 3 部投票</span></div>${ballotSummary()}<div class="filmList">${list.map((f,i)=>`<article class="row"><div class="rank r${i+1}">${String(i+1).padStart(2,'0')}</div><button class="cover" data-film="${f.id}" aria-label="查看${f.name}"><img src="${photo(f)}" alt="">${icon('CirclePlay',19)}</button><button class="title" data-film="${f.id}"><b>${f.name}</b><small>${filmTag(f)}<span> · ${f.author}</span></small><small class="mcount">${total(f).toLocaleString()} 票</small></button><div class="count">${total(f).toLocaleString()} 票</div>${selectBtn(f)}</article>`).join('')}</div><p class="hint">票数为演示数据。活动结束时，排名前 10 名的作品进入年度榜单。</p>`;
+ return `${app()?'<div class="boardIntro"><b>当前榜单</b><span>显示票数排名前 20 名 · 选择 3 部投票</span></div>':''}
+ <div class="filmList">${list.map((f,i)=>filmRow(f,i+1)).join('')}</div>
+ <p class="hint">票数为演示数据。活动结束时，排名前 10 名的作品进入年度榜单。</p>`;
+}
+function publicBoard(){
+ return `<div class="frame publicBoard">
+  <section class="campaign"><h1>2026 年度 <em>TOP 10</em></h1>
+   <p>在 App 为 3 部作品投票，领 <strong>7 天 VIP</strong></p>
+  </section>
+  <section class="currentBoard" aria-label="当前榜单">
+   <div class="boardHead"><h2>当前榜单 <small>前 20 名</small></h2>
+    <button data-do="search">${icon('search',17)}搜索作品</button>
+   </div>${currentBoard()}
+  </section>
+ </div>`;
 }
 function myHistory(){
  const records=[...user.voteHistory].reverse();
@@ -249,6 +285,7 @@ function myHistory(){
  return `<div class="historyList">${records.map((record,i)=>`<article class="historyCard"><div class="historyMeta"><b>${record.year} 年度 TOP 10</b><span>${record.at?new Date(record.at).toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'演示投票记录'}</span></div><div class="historyWorks">${record.picks.map(id=>{const f=films[id];return `<button data-film="${id}"><img src="${photo(f)}" alt=""><span>${f.name}</span></button>`}).join('')}</div><strong class="historyStatus">${i===0?'已提交':'已完成'}</strong></article>`).join('')}</div>`;
 }
 function poll(){
+ if(!app())return publicBoard();
  return `<div class="frame sub"><section class="subhead"><div>${eyebrow('Trophy','2026 年度评选')}<h1>选出你的 <em>TOP 10</em></h1>
  <p>${user.submitted?'你的 3 票已计入榜单，感谢参与。':'从当前前 20 名中选择 3 部，投票领取 7 天 VIP。'} <button data-do="rules">活动规则</button></p></div></section>
  <div class="pollTabs" role="tablist" aria-label="榜单内容"><button role="tab" data-poll-tab="current" aria-selected="${pollTab==='current'}">当前榜单</button><button role="tab" data-poll-tab="history" aria-selected="${pollTab==='history'}">我的历史</button><button class="searchShortcut" data-do="search">${icon('search',17)}喜欢的作品不在榜上？搜索看看</button></div>
@@ -273,17 +310,19 @@ function draw(keep=false){
  header();
  $('#content').innerHTML=({home,review,poll,search,vip,play})[page]();
  const canVote=(page==='poll'&&pollTab==='current')||page==='search';
- $('#dock').innerHTML=!mobile()?'':(canVote?ballot(true):'')+(app()?nav(true):page==='review'?`<div class="bar h5Bar">${act('vip',icon('crown',18)+' 我的 VIP','flat')}${rewardAction()}</div>`:page==='vip'&&active()?`<div class="bar">${act('openApp','在 App 体验更多权益 '+icon('arrow'))}</div>`:'');
+ $('#dock').innerHTML=app()?(canVote?ballot(true):'')+nav(true):'';
  $('#content').scrollTop=top;
  document.title=pages[page]+' · 51视频 2026';
 }
 function go(target){
+ target=route(target);
  close();
  if(page===target&&target==='review')chapter=0;
  page=target;
  if(location.hash!=='#'+target)location.hash=target;
  draw();
- if(target==='poll')promptForAccount();
+ if(target==='search')$('#titleSearch')?.focus();
+ promptForAccount();
 }
 function startGeneration(){
  close();clearTimeout(generationTimer);
@@ -291,18 +330,17 @@ function startGeneration(){
  generationTimer=setTimeout(()=>{loading.hidden=true;loading.removeAttribute('aria-busy');go('review')},1050);
 }
 function openFilmPage(id){originPage=page;activeWork=Number(id);activeContent=null;go('play')}
+function activityURL(view,target,film){
+ const url=new URL(location.href);
+ url.searchParams.set('view',view);
+ url.searchParams.delete('work');
+ if(film)url.searchParams.set('work',film.id);
+ url.hash=target;
+ return url;
+}
 function setMode(next){
- close();
- if(next==='app'&&!app()&&page==='review'){
- const top=$('#content').getBoundingClientRect().top;
- chapter=Math.max(0,[...document.querySelectorAll('.story')].findIndex(el=>el.getBoundingClientRect().bottom>top+100));
- }
- mode=next;manual=true;
- const url=new URL(location.href);url.searchParams.set('view',next);
- if(location.protocol==='file:')history.replaceState({view:next},'');
- else history.replaceState({view:next},'',url);
- draw();
- if(page==='review'&&!app()&&chapter>0)document.querySelectorAll('.story')[chapter]?.scrollIntoView({block:'start'});
+ if(next===mode)return close();
+ location.assign(activityURL(next,'poll'));
 }
 function toast(message){
  const t=$('#toast');t.textContent=message;t.classList.add('show');clearTimeout(notice);notice=setTimeout(()=>t.classList.remove('show'),2100);
@@ -326,18 +364,40 @@ function rules(){
  popup('rules','活动规则',`<div class="rules"><h3>① 回顾你的 2026</h3><p>观看记录统计自 2026 年 1 月 1 日至 12 月 20 日。分类占比按观看内容计算，展示观看最多的五个分类和「其他」。</p><h3>② 投票选出年度 TOP 10</h3><p>12 月 21 日至 31 日，从当前榜单前 20 名中选 3 部，每部得 1 票。提交后不可更改。按票数取前十，同票按入围顺序排列。</p><h3>③ 领取 7 天 VIP</h3><p>每个账号限领一次。投票提交后可领取 7 天会员，从领取时起 168 小时内有效。分享邀请每有一位真实新用户打开并通过资格校验，可再获 1 天 VIP。离线缓存和后台播放限 App 使用。</p><p>本页为交互演示，投票、登录、邀请校验和会员状态均使用本地模拟数据。</p></div>${act('close','知道了')}`);
 }
 function promptForAccount(){
- if(user.account!=='guest'||user.accountPromptSeen||modal)return;
+ if(!app()||!['poll','search'].includes(page)||user.account!=='guest'||user.accountPromptSeen||modal)return;
  popup('account','先登录或注册，保存你的选票',`<div class="accountPrompt"><p>登录后，选票和会员奖励会绑定到你的账号。避免换设备或清除浏览器数据后丢失参与记录，也能继续查看 VIP 专属内容。</p><p class="hint">本演示将以默认体验账号继续，不会连接真实账号服务。</p>${act('accountContinue','确认')}</div>`);
 }
 function menu(){
  popup('menu','年度活动',`<div class="menu">${nav()}<div class="settings">切换演示端 ${switcher()}</div>${act('rules','活动规则','flat')}${act('reset','重置演示','flat')}</div>`);
 }
+function download(film){
+ const target=activityURL('app','poll',film);
+ // QR tiles link to the public App prototype, one per work plus the generic entry.
+ const tile=film?.id??films.length;
+ const qr=mobile()?'':`<div class="appQr" role="img" aria-label="扫码打开 App 投票演示" style="background-position:${tile%5*25}% ${Math.floor(tile/5)*25}%"></div>`;
+ popup('download','打开 App 投票演示',`
+  ${film?`<div class="downloadWork"><img src="${photo(film)}" alt=""><b>${film.name}</b></div>`:''}
+  <p>在 App 为 3 部作品投票，即可领取 <strong>7 天 VIP</strong>。</p>
+  ${qr}
+  ${mobile()?'':'<p class="scanTip">手机扫码进入 App 投票演示</p>'}
+  <a class="btn primary" href="${escapeHtml(target.href)}">${mobile()?icon('ArrowUpRight',18)+' 打开 App 投票演示':'在此打开 App 演示 '+icon('arrow',17)}</a>
+  ${mobile()?'<p class="hint">本次演示将直接打开 App 投票页，无需安装。</p>':''}`,'downloadGuide');
+}
 function showFilm(id){
  previewId=id;const f=films[id];
+ if(!app()){
+  popup('film',f.name,`<video controls playsinline autoplay muted preload="metadata" aria-label="${f.name}作品预览" poster="${photo(f)}" src="assets/previews/${id}.mp4"></video>
+   <p>${filmTag(f)} · ${f.author} · 作品预览</p>
+   <button class="btn primary" data-vote="${id}">为这部作品投票</button>`,'watch');
+  const video=$('#dialog video');
+  video.addEventListener('error',()=>video.replaceWith(Object.assign(document.createElement('p'),{textContent:'暂时无法播放预览，请稍后重试。'})));
+  return;
+ }
  popup('film',f.name,`<img class="detail" src="${photo(f)}" alt=""><p>${filmTag(f)} · ${f.author}　${total(f).toLocaleString()} 票</p><p>${f.story}</p>
  <div class="actions">${user.submitted?'':selectBtn(f)}${act(page==='vip'&&active()?'demo':'poll',page==='vip'&&active()?'会员播放设置':'查看投票榜单')}</div>`);
 }
 function pick(id){
+ if(!app())return download(films[id]);
  if(user.submitted)return;
  const i=user.picks.indexOf(id);
  if(i>=0)user.picks.splice(i,1);
@@ -354,11 +414,12 @@ function selection(){
  popup('selection',user.submitted?'我的选票':'已选 '+user.picks.length+' / 3 部',`<div class="selection">${user.picks.map(id=>`<div><img src="${photo(films[id])}" alt=""><b>${films[id].name}</b>${selectBtn(films[id])}</div>`).join('')||'<p>还没有选择作品，点「选TA」加入选票。</p>'}</div>${!user.submitted&&user.picks.length===3?act('submit','提交投票，领 7 天 VIP'):act('close',user.submitted?'返回榜单':'继续选择')}`);
 }
 function submit(){
- if(user.submitted||user.picks.length!==3)return;
+ if(!app()||user.submitted||user.picks.length!==3)return;
  user.submitted=true;user.submittedAt=Date.now();user.voteHistory.push({year:2026,at:user.submittedAt,picks:[...user.picks]});save();close();draw(true);
  popup('reward','投票成功',`<div class="reward">${icon('crown',54)}<h2>7 天 VIP</h2><p>3 票都已计入榜单。现在领取，立即生效。</p>${act('claim','立即领取 7 天 VIP','gold')}${act('close','稍后在「我的 VIP」领取','flat')}</div>`,'prize');
 }
 function claim(){
+ if(!app())return;
  if(user.submitted&&!user.claimed){user.claimed=Date.now();user.adFree=true;save()}
  go('vip');
 }
@@ -382,7 +443,9 @@ async function share(){
  const favorite=films[user.favorite];
  const campaign=page!=='review';
  const message=campaign?'我正在参加 51 视频年度 Top 10 评选，选 3 部作品，领 7 天 VIP！':'我的 2026 观影人格是「夜间探索者」，最爱原创混剪。'+(favorite?'我的年度最爱是《'+favorite.name+'》。':'')+'你的年度关键词是什么？';
- const inviteURL=new URL(location.href);inviteURL.searchParams.set('invite','annual-demo-2026');
+ const inviteURL=new URL(location.href);
+ inviteURL.searchParams.delete('view');inviteURL.searchParams.delete('work');
+ inviteURL.hash='poll';inviteURL.searchParams.set('invite','annual-demo-2026');
  popup('share',campaign?'分享年度评选':'我的年度海报',`<img alt="年度海报预览" id="poster"><div class="actions">${act('copyInvite',icon('copy',16)+' 复制邀请链接','outline')}${act('save',icon('Download',16)+' 保存海报')}</div><div class="inviteReward"><b>邀请奖励</b><p>每有一位真实新用户打开邀请链接并通过资格校验，你可获得 1 天 VIP。</p><small>演示环境只模拟奖励和去重，线上需服务端校验用户身份。</small><button data-do="mockReferral">模拟新用户打开 · 已模拟 ${user.referrals.length} 次</button></div><p class="hint">海报可保存或分享，领奖不要求转发。</p>`);
  const image=$('#poster');image.dataset.message=message;
  image.dataset.invite=inviteURL.toString();
@@ -426,7 +489,7 @@ function reset(){
  popup('reset','重置本次演示？','<p>清除浏览器内保存的选票、会员记录和播放设置，重新体验完整流程。</p><div class="actions">'+act('close','取消','outline')+act('confirmReset','确认重置')+'</div>');
 }
 const actions={
- share,copy,copyInvite,close,rules,menu,reset,submit,claim,selection,mockReferral,
+ share,copy,copyInvite,close,rules,menu,reset,submit,claim,selection,mockReferral,download,
  generate:startGeneration,search:()=>go('search'),backToPoll:()=>{pollTab='current';go('poll')},currentTab:()=>{pollTab='current';draw(true)},
  accountContinue:()=>{user.account='demo';user.accountPromptSeen=true;save();close();toast('已使用演示账号继续')},
  clearSearch:()=>{searchQuery='';draw();$('#titleSearch')?.focus()},
@@ -457,6 +520,7 @@ document.addEventListener('click',e=>{
  else if('openFilm' in d)openFilmPage(d.openFilm);
  else if('openFavorite' in d){const item=favoritesByType[d.openFavorite];if(item){originPage=page;activeWork=item.id;activeContent=item;go('play')}}
  else if('film' in d)showFilm(+d.film);
+ else if('vote' in d)download(films[+d.vote]);
  else if('pick' in d)pick(+d.pick);
  else if('benefit' in d){previewId=user.picks[0]??0;settings(+d.benefit)}
  else if('quality' in d){user.quality=d.quality;save();settings()}
@@ -464,8 +528,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{
  if(e.target.id==='titleSearch'){
   searchQuery=e.target.value;
-  const box=e.target.closest('.searchPage'),results=box?.querySelector('.searchResults');
-  if(results){const next=search();const parsed=document.createElement('div');parsed.innerHTML=next;results.innerHTML=parsed.querySelector('.searchResults').innerHTML}
+  $('.searchResults').innerHTML=searchResults();
  }
 });
 document.addEventListener('keydown',e=>{
@@ -485,7 +548,26 @@ small.addEventListener('change',adapt);
 handheld.addEventListener('change',adapt);
 window.addEventListener('resize',resizePreview);
 $('#preview').addEventListener('change',e=>{previewWidth[mode]=+e.target.value;resizePreview()});
-window.addEventListener('hashchange',()=>{const next=location.hash.slice(1);if(page!==(next||'home')){close();page=Object.hasOwn(pages,next)?next:'home';draw();if(page==='poll')promptForAccount()}});
-window.addEventListener('storage',e=>{if(e.key===storageKey){user=readData();close();draw(true)}});
-draw();
-if(page==='poll')promptForAccount();
+window.addEventListener('hashchange',()=>{
+ const next=readRoute();
+ if(page===next)return;
+ close();page=next;draw();promptForAccount();
+});
+window.addEventListener('storage',e=>{if(e.key===storageKey){user=readData();if(app())close();draw(true)}});
+function initializeActivity(){
+ // Pass the intended work, never a vote. Only an explicit App selection changes the ballot.
+ const work=params.get('work');
+ const film=app()&&page==='poll'&&/^\d+$/.test(work)&&films[Number(work)];
+ if(film&&!ordered().slice(0,20).includes(film)){
+  page='search';searchQuery=film.name;
+  history.replaceState(history.state,'','#search');
+ }
+ draw();
+ if(film){
+  const row=$(`.row[data-work="${film.id}"]`);
+  row?.classList.add('fromWeb');
+  row?.scrollIntoView({block:'center'});
+ }
+ promptForAccount();
+}
+initializeActivity();

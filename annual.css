@@ -673,3 +673,82 @@ textarea{width:100%;resize:vertical;font:15px/1.6 inherit;border:1px solid var(-
  .mobile .playInfo .actions .btn{flex:1;padding:0 8px;font-size:12px}
  #generation strong{font-size:18px}
 }
+
+/* Public Web and H5 leaderboard */
+body:not([data-mode=app]) #preview,body:not([data-mode=app]) #dock{display:none}
+.emulate[data-mode=h5] #device{height:min(812px,calc(100dvh - 36px));width:375px}
+body:not(.mobile) .frame{max-width:1000px}
+.publicHeader,.boardHead,.boardHead button,.boardHead h2,.downloadWork{display:flex;align-items:center}
+.publicHeader,.boardHead{justify-content:space-between}
+.publicHeader{min-height:66px}
+.publicHeader .btn{min-height:38px;padding:0 19px;font-size:14px}
+.publicBoard{padding:24px 0 max(30px,env(safe-area-inset-bottom))}
+.campaign{padding:30px 40px 32px;border-radius:20px;box-shadow:inset 0 0 0 1px #ffffff18;background:linear-gradient(90deg,#211c46 1%,#211c46ef 29%,#231e4d60 63%,#211c4622),url(assets/concert.webp) right 54% / 78% auto no-repeat,#211c46}
+.campaign h1{font-size:44px;line-height:1.28;letter-spacing:-.03em}
+.campaign em{display:inline-block;font:italic 900 1.18em/1 Arial,sans-serif;letter-spacing:-.05em;background:linear-gradient(110deg,#fff1f5,#dfc1ff 49%,#b1beff);color:transparent;background-clip:text;padding-right:.12em}
+.campaign p{color:#e1dff9;font-size:16px;margin-top:8px}
+.campaign strong,.downloadGuide strong{color:var(--gold);white-space:nowrap}
+.boardHead{padding:17px 2px 11px}
+.boardHead h2{gap:12px;font-size:21px}
+.boardHead small{font-weight:400;font-size:13px;color:var(--muted)}
+.boardHead button{gap:7px;min-height:42px;font-size:14px;color:#d6c6ff}
+.publicBoard .hint{font-size:12px;margin:18px 0 0;color:#969db6;text-align:center}
+body:not([data-mode=app]) .filmList{background:#121628}
+body:not([data-mode=app]) .row{padding-block:15px}
+body:not([data-mode=app]) .title small span{display:inline}
+body:not([data-mode=app]) .cover{width:128px;aspect-ratio:16/9}
+body:not([data-mode=app]) .cover svg{background:#0005;border-radius:50%}
+body:not([data-mode=app]) .rank{font-size:22px;font-weight:800}
+body:not([data-mode=app]) .choose{font-size:14px;min-width:88px;flex-shrink:0}
+body:not([data-mode=app]) .count{font-variant-numeric:tabular-nums;margin-right:18px}
+body:not([data-mode=app]) .searchPage .backLink{margin:0;min-height:40px}
+body:not([data-mode=app]) .searchPage{padding-top:18px}
+body:not([data-mode=app]) .searchResults,body:not([data-mode=app]) .searchBox{max-width:none}
+.searchBox:focus-within{border-color:var(--lav)}
+.searchBox input::-webkit-search-cancel-button{display:none}
+.row.fromWeb{box-shadow:inset 3px 0 var(--lav);background:#b49aff14}
+#dialog.watch{width:min(100%,688px)}
+.watch video{display:block;width:100%;aspect-ratio:16/9;max-height:54dvh;border-radius:12px;background:black}
+#dialog.downloadGuide{background:radial-gradient(ellipse at top left,#302851,transparent 58%),#181c30}
+.downloadWork{gap:12px;background:#ffffff0b;border-radius:12px;padding:9px}
+.downloadWork img{width:82px;aspect-ratio:16/9;border-radius:8px}
+.appQr{margin:16px auto 0;width:196px;height:196px;image-rendering:pixelated;background:url('assets/app-links.png') no-repeat;background-size:500% 500%;border-radius:8px}
+#dialog .scanTip{text-align:center;margin:8px 0 18px;font-size:13px}
+.downloadGuide a{text-decoration:none}
+.downloadGuide a:focus-visible{outline:2px solid white;outline-offset:3px}
+.mobile .publicHeader{padding:0 max(15px,env(safe-area-inset-right)) 0 max(15px,env(safe-area-inset-left));min-height:54px}
+.mobile .publicHeader .logo{font-size:16px;gap:3px}
+.mobile .publicHeader .logo i{font-size:28px}
+.mobile .publicHeader .btn{min-height:34px;padding:0 14px;gap:6px;font-size:13px}
+.mobile .publicBoard{padding:12px 12px max(24px,env(safe-area-inset-bottom))}
+.mobile .campaign{padding:22px 18px;border-radius:15px;background-size:auto,100% auto;background-image:linear-gradient(90deg,#211c46f7,#211c46b8 53%,#231e4d40),url('assets/concert.webp')}
+.mobile .campaign h1{font-size:clamp(25px,7.3cqw,32px)}
+.mobile .campaign p{font-size:13px;margin-top:6px}
+.mobile .boardHead{padding:9px 2px 6px}
+.mobile .boardHead button{font-size:13px;gap:5px}
+.mobile .boardHead h2{font-size:17px;gap:8px}
+.mobile .boardHead small{font-size:12px}
+.mobile:not([data-mode=app]) .row{padding-block:13px}
+.mobile:not([data-mode=app]) .filmList{padding:0 10px;border-radius:14px}
+.mobile:not([data-mode=app]) .rank{font-size:16px;width:21px}
+.mobile:not([data-mode=app]) .cover{width:26%;max-width:114px;aspect-ratio:1.42}
+.mobile:not([data-mode=app]) .cover svg{right:4px;bottom:4px;width:16px;height:16px}
+.mobile:not([data-mode=app]) .cover img{border-radius:8px}
+.mobile:not([data-mode=app]) .title small span{display:none}
+.mobile:not([data-mode=app]) .title .mcount{font-size:12px;color:#c4cce1;margin-top:3px}
+.mobile:not([data-mode=app]) .choose{min-width:60px;font-size:13px;min-height:36px}
+.mobile #dialog.downloadGuide p.hint{margin-bottom:0}
+.mobile .publicBoard .hint{padding:0 10px;line-height:1.8}
+.mobile .searchBox input{font-size:16px}
+@container panel (max-width:360px){
+ .mobile .campaign{padding:18px 12px}
+ .mobile .campaign p{font-size:12px}
+ .mobile:not([data-mode=app]) .filmList{padding:0 7px}
+ .mobile:not([data-mode=app]) .row{gap:6px}
+ .mobile:not([data-mode=app]) .rank{font-size:14px;width:18px}
+ .mobile:not([data-mode=app]) .choose{min-width:53px;padding:0 6px}
+}
+@media(hover:hover){
+ body:not([data-mode=app]) .choose:hover{color:#211837;background:#c8b1ff}
+ body:not([data-mode=app]) .title:hover b,.boardHead button:hover{color:var(--lav)}
+}
